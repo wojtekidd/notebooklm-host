@@ -1,7 +1,7 @@
 ================================================================
 CKEditor AI KNOWLEDGE BASE
-Last updated: 2026-11-24 14:43 UTC
-Commit: c4a0ccc66d87683da42841640717f96343c5ea56
+Last updated: 2026-11-30 10:09 UTC
+Commit: e7c9b5ca90d4d50f7562c5b7836baeded5a50ce7
 Files included: 33
 ================================================================
 
@@ -12,11 +12,11 @@ FILE: ./features/ckeditor ai/AI-competitive-comparison.md
 
 # AI Features: CKEditor vs. Competitors
 
-**Last updated:** October 15, 2026 — CKEditor column only: v49.0.0 (October 14) redesigned AI Review with a Suggest action that lands changes as Track Changes suggestions, unified the card design across AI features, and moved the AI UI onto the editor's design tokens. v49 also makes CKEditor AI run inside shadow DOM and under enforced Trusted Types (see `features/core-editor/v49-release-product-guide.md`). Competitor columns not re-checked. (Prior: October 8, 2026 — Froala to **5.5.0** (Sept 30: AI image generation, Headless Mode) with 5.4 now verified at source; Tiptap AI Toolkit beta label removed (Sept 22) but no GA and still 0.x; new section comparing how AI touches the document in **Claude Docs, Claude for Google Workspace and ChatGPT Pages**; Lexxy and Velt noted. (Prior: September 7 — CKEditor column rebuilt from the current AI feature landing pages (`content/landing-pages/ai-features/`). TinyMCE column synced with the August 17 battlecard and re-verified against live docs. Froala updated to **5.4.0** (August 19, 2026). Tiptap re-checked — AI Toolkit still beta.))
+**Last updated:** November 30, 2026 — Tiptap column only: AI Toolkit REST API is documented, stable-declaration PR closed unmerged (Oct 28), npm 0.5.0, Shorthand claim cut to "up to 50%", no MCP re-confirmed. (Prior: October 15, 2026 — CKEditor column only: v49.0.0 (October 14) redesigned AI Review with a Suggest action that lands changes as Track Changes suggestions, unified the card design across AI features, and moved the AI UI onto the editor's design tokens. v49 also makes CKEditor AI run inside shadow DOM and under enforced Trusted Types (see `features/core-editor/v49-release-product-guide.md`). Competitor columns not re-checked. (Prior: October 8, 2026 — Froala to **5.5.0** (Sept 30: AI image generation, Headless Mode) with 5.4 now verified at source; Tiptap AI Toolkit beta label removed (Sept 22) but no GA and still 0.x; new section comparing how AI touches the document in **Claude Docs, Claude for Google Workspace and ChatGPT Pages**; Lexxy and Velt noted. (Prior: September 7 — CKEditor column rebuilt from the current AI feature landing pages (`content/landing-pages/ai-features/`). TinyMCE column synced with the August 17 battlecard and re-verified against live docs. Froala updated to **5.4.0** (August 19, 2026). Tiptap re-checked — AI Toolkit still beta.)))
 
 > ⚠️ **Three CKEditor-only claims in the July version are now dead.** TinyMCE shipped MCP (8.7, June 30 2026), on-premises AI GA, AI edit attribution, and AI usage tracking, and its on-premises docs now document seven LLM provider types including `openai-compatible`. Do not say "we're the only editor with MCP," "TinyMCE has no on-prem AI," or "TinyMCE has no AI usage analytics." See the Key Differentiators section for what still holds.
 
-> ⚠️ **Tiptap's AI is a developer toolkit, not a product.** AI Toolkit reached beta July 15, 2026 — server-side, agent-oriented, model-agnostic, AI edits as tracked changes. The beta label came off the docs around September 22, but as of October 8 there is no GA announcement, the stable-declaration PR is still open, and the npm package is 0.4.0. Do not say "still beta" any more. Do not say "Tiptap's AI is just basic chat." Say they ship no AI product UI and no dedicated AI modes. Detail in `research/competitors/ckeditor-vs-tiptap.md`.
+> ⚠️ **Tiptap's AI is a developer toolkit, not a product.** AI Toolkit reached beta July 15, 2026 — server-side, agent-oriented, model-agnostic, AI edits as tracked changes. The beta label came off the docs around September 22, and as of November 30 there is no GA announcement, the stable-declaration PR was closed unmerged on October 28, and the npm package is 0.5.0. It now has a documented REST API, so do not say "no REST endpoint." Do not say "still beta" any more. Do not say "Tiptap's AI is just basic chat." Say they ship no AI product UI and no dedicated AI modes. Detail in `research/competitors/ckeditor-vs-tiptap.md`.
 
 **Scope:** AI capabilities only — writing assistance, LLM integration, customization, and deployment
 **Editors covered:** CKEditor, TinyMCE, Tiptap, Froala, Quill, ProseMirror, Lexical (see `research/competitive-analysis.md` for Eddyter and RichTextEditor)
@@ -51,13 +51,13 @@ Use this table in sales and product conversations when a prospect asks how CKEdi
 | **MCP integration** | ✅ On-Premises, Custom plan (March 2026) — register an MCP server URL and CKEditor runs the connection server-side: per-tenant session isolation, on-demand connection pooling and cleanup, server-enforced tool allowlists, client-side control of how tool results render, and per-message metadata (tenant, department, session) passed to tools | ⚠️ **[corrected]** ✅ Self-hosted only, since 8.7 (June 30, 2026) — connects Jira, Slack, internal systems via `tinymceai_tool_data_callback` | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **AI response interception / content control** | ✅ Nothing lands without confirmation — every Chat, Quick Action, Review, and Translate result is previewable and can be applied, turned into a tracked suggestion, retried for an alternative, or rejected; bulk accept/reject in Review; full control via custom endpoints and permissions | ✅ Accept/reject individual suggestions with diff view and preview; bulk apply/skip | ✅ AI edits land as tracked changes with red/green diff; `acceptToolCall()` / `rejectToolCall()` for pending changes; underlying Tracked Changes extension is pre-1.0 | ✅ **[updated 5.4]** Intercept, validate, filter, or reject AI responses before insertion; AI Improve Writing now surfaces edits as accept/reject changes rather than overwriting | ❌ | ❌ | ❌ |
 | **RAG support** | ✅ Documented — connect your own RAG pipeline through MCP on-premises, so responses are grounded in your knowledge base rather than model training data | ⚠️ Not documented as a named capability | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Rich text format preservation** | ✅ AI works with full HTML — preserves all editor formatting | ⚠️ Not explicitly confirmed at full HTML level | ⚠️ Operates on Tiptap's native document model, not raw HTML; AI Toolkit adds "Tiptap Shorthand" (alpha), a compressed format they claim cuts AI token costs up to 80% | ⚠️ Not confirmed — extent of HTML preservation unclear | ❌ | ❌ | ❌ |
+| **Rich text format preservation** | ✅ AI works with full HTML — preserves all editor formatting | ⚠️ Not explicitly confirmed at full HTML level | ⚠️ Operates on Tiptap's native document model, not raw HTML; AI Toolkit adds "Tiptap Shorthand" (beta), a compressed format they claim cuts AI token costs up to 50% | ⚠️ Not confirmed — extent of HTML preservation unclear | ❌ | ❌ | ❌ |
 | **AI Permissions / RBAC** | ✅ Per-user, per-tier, per-feature access control | ✅ JWT-based hierarchical permissions — per-user, per-model, per-provider, per-feature | ⚠️ Access Control JWT gates AI Toolkit access; no per-user/per-feature AI RBAC documented | ⚠️ User consent flag required (aiSupplementalTermsAccepted); deeper RBAC not confirmed | ❌ | ❌ | ❌ |
 | **On-premises AI deployment** | ✅ GA (March 2026) — the whole service as Docker images: Chat, Quick Actions, Review, Translate, Document Processing, MCP. Zero data egress once configured; conversations and documents encrypted at rest; frontend code unchanged whichever models run behind it | ⚠️ **[corrected]** ✅ GA since 8.7 (June 30, 2026) — `tinymceai` ships in the `tinymce-premium` NPM package and as a standalone addon `.zip` | ✅ AI Toolkit deployable on-premises (paid plans) or embedded client-side; free promo licenses were cloud + capped and the giveaway closed Aug 15, 2026 | ✅ On-premises license available; self-hosted models keep data on your servers | ✅ (but no AI features) | ✅ (but no AI features) | ✅ (but no AI features) |
-| **AI cost controls** | ✅ Model selection per subscription tier, per-user/per-role permissions on models and features, and single credit unit on Cloud that folds in tokens and storage | ⚠️ "Usage tracking and quota management built in"; per-tier model availability via JWT | ❌ Token cost reduction via Tiptap Shorthand (alpha) claimed up to 80%, but no spend controls | ❌ | ❌ | ❌ | ❌ |
+| **AI cost controls** | ✅ Model selection per subscription tier, per-user/per-role permissions on models and features, and single credit unit on Cloud that folds in tokens and storage | ⚠️ "Usage tracking and quota management built in"; per-tier model availability via JWT | ❌ Token cost reduction via Tiptap Shorthand (beta) claimed up to 50%, but no spend controls | ❌ | ❌ | ❌ | ❌ |
 | **AI usage monitoring & analytics** | ✅ Insights Panel in the Customer Portal (Cloud) broken down by user, backed by per-request business logs; REST billing endpoint for per-user credit usage so you can build quotas or usage-based lockout; **on-premises exports LLM usage and cost via OpenTelemetry, with native Langfuse support** | ⚠️ **[corrected]** ✅ "Usage tracking and quota management built in" — depth and export options not documented | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **Deep integration with editor features** | ✅ Works with 300+ CKEditor features natively | ⚠️ Plugin layer — integration depth with all core editor features not fully confirmed | ⚠️ Limited | ⚠️ Plugin-based — integration depth with core editor features not confirmed | ❌ | ❌ | ❌ |
-| **AI REST API** | ✅ REST API (`ai.cke-cs.com`) with four operation types — **Actions** (stateless single-turn transforms), **Conversations** (multi-turn with session history), **Reviews** (document analysis and structured feedback), and **Document Processing** (whole-document transforms with clean structured output) | ⚠️ Programmatic REST API for AI operations, explicitly "not tied to the editor" — content in, content out | ⚠️ Server-side AI Toolkit SDK (beta) runs AI on documents with no browser or editor instance, and supports long-running workflows; no REST endpoint documented | ⚠️ Programmatic API to trigger AI from anywhere in the app | ❌ | ❌ | ❌ |
+| **AI REST API** | ✅ REST API (`ai.cke-cs.com`) with four operation types — **Actions** (stateless single-turn transforms), **Conversations** (multi-turn with session history), **Reviews** (document analysis and structured feedback), and **Document Processing** (whole-document transforms with clean structured output) | ⚠️ Programmatic REST API for AI operations, explicitly "not tied to the editor" — content in, content out | ⚠️ AI Toolkit runs AI on documents with no browser or editor instance, and supports long-running workflows; REST API documented (three v4 endpoints, checked Nov 30, 2026), but requests need an `editorContext` the docs only show produced client-side. No GA, 0.x package | ⚠️ Programmatic API to trigger AI from anywhere in the app | ❌ | ❌ | ❌ |
 | **Server-side editor API (headless, live documents)** | ✅ Runs editor, plugins, and AI gateways through API endpoints — apply a transform while users have the document open and it appears for all of them in real time, write AI output back as track changes for a human to accept, trigger AI from publish hooks or scheduled jobs, and transform documents in bulk | ❌ REST API is content-in/content-out — no server-side editor instance | ⚠️ AI Toolkit runs server-side against Document Server / Collaboration, but you build the runtime around it | ❌ | ❌ | ❌ | ❌ |
 | **Programmatic control of AI features** | ✅ Drive each feature from your own code — **Chat** (send messages, start threads, inject dynamic context, add editor selections as context), **Review** (trigger from code, render through the editor UI or run entirely in the background, apply as tracked suggestions or direct edits), **Quick Actions** (execute any configured action against the selection with no user interaction) | ⚠️ Chat, Review, and Quick Actions available via REST for background processing and custom UI | ✅ Full programmatic control — it is the only mode they offer | ⚠️ Programmatic API to trigger AI; intercept, validate, filter, or reject responses before insertion | ❌ | ❌ | ❌ |
 | **Multi-root & multi-editor AI** | ✅ AI Chat, Review, and Translate treat a multi-root editor — or several editors sharing a Context — as one document. Labels and descriptions per region let the AI reason about structure and land suggestions in the correct area instead of bleeding across boundaries; works alongside real-time collaboration | ⚠️ Undocumented; the AI plugin supports classic mode only, explicitly unsupported in inline mode | ⚠️ Headless — possible, but the integrator builds it | ⚠️ Not confirmed | ❌ | ❌ | ❌ |
@@ -71,7 +71,7 @@ Use this table in sales and product conversations when a prospect asks how CKEdi
 |---|---|---|---|---|---|
 | **CKEditor** | Full: chat, review (5 checks + custom), quick actions, dedicated translate (10 languages); context injection; programmatic, REST, and server-side headless APIs; multi-root/multi-editor; AI suggestion attribution; MCP | Curated OpenAI, Anthropic, Gemini + Auto/Agent mode; BYOLLM on-prem via any OpenAI-compatible endpoint | Full UI and prompt configurability, RBAC, MCP, front-end + REST + server-side APIs, OpenTelemetry/Langfuse export | SaaS + On-Premises | **Strong** |
 | **TinyMCE** | AI Chat (history, file/URL context, web search, reasoning), AI Review (5 types + custom), customizable Quick Actions, MCP, AI edit attribution | Broad managed catalog + `agent-1` auto; **on-prem BYO-LLM documented across 7 provider types including `openai-compatible`** — marketing still says early access | JWT-based RBAC; custom prompts/actions via config; programmatic REST API; limited UI structural override; AI plugin is classic-mode only | SaaS + on-premises AI GA since 8.7 | **Strong — near parity on AI** |
-| **Tiptap** | Basic in-editor chat + Quick Actions, plus **AI Toolkit (still beta as of Sept 2026)**: server-side agent tooling, `tiptapEdit` / `proofread` tools, AI edits as tracked changes. Still no AI Review or Translations mode, no file/URL context, no chat history, no chat UI, no MCP | Any text-capable model incl. self-hosted, via any SDK — but no end-user model picker | Headless — full control, and you build every part of the AI UX | SaaS + on-premises (add-on, now custom-priced via sales) or client-side embedded | **Developer toolkit, not a product** |
+| **Tiptap** | Basic in-editor chat + Quick Actions, plus **AI Toolkit (no status label, no GA announcement, npm 0.5.0 as of Nov 30, 2026)**: server-side agent tooling with a documented REST API, `tiptapEdit` / `proofread` tools, AI edits as tracked changes. Still no AI Review or Translations mode, no file/URL context, no chat history, no chat UI, no MCP | Any text-capable model incl. self-hosted, via any SDK — but no end-user model picker | Headless — full control, and you build every part of the AI UX | SaaS + on-premises (add-on, now custom-priced via sales) or client-side embedded | **Developer toolkit, not a product** |
 | **Froala** | **AI Assist 5.4.0 (Aug 19, 2026):** docked side-panel AI Chat Assistant with multi-turn conversation, AI Improve Writing as reviewable accept/reject edits, inline commands, tone adjustment, translation, Markdown get/set. Still no dedicated Review or Translate mode, no chat history, no MCP, no RBAC | OpenAI, self-hosted models, custom backends | Moderate — custom request handler, response interception, programmatic API | On-premises license available with self-hosted model support | **Moderate — moving fast** |
 | **Quill** | None | None | None | Open source (no AI) | **None** |
 | **ProseMirror** | None — AI left to the application developer | None built-in | Total (build everything yourself) | Open source (no AI) | **None** |
@@ -100,7 +100,7 @@ The clearest single-row win left on the table. CKEditor ships translation as its
 TinyMCE now has strong AI depth, but the UI framework is Tiny's own with limited structural customization. Tiptap's AI Toolkit gives developers agent tools, a server-side runtime, and tracked-change plumbing — and no UI at all, so the buyer builds the chat panel, the review flow, the prompt library, and the model routing themselves. CKEditor ships a complete, configurable AI product — Chat, Review, Quick Actions, Translate — that works with all 300+ editor features without additional assembly. This is now the strongest and most durable line against Tiptap on AI.
 
 **7. Programmatic and headless AI — UI optional**
-CKEditor AI runs entirely through code when you need it to. The front-end editor API drives Chat, Quick Actions, Review, Translate, and full-document processing from your own UI. The REST API and server-side editor API run AI operations with no browser and no editor instance — auto-generating metadata, bulk-translating a content library, or running compliance checks on publish. Tiptap's AI Toolkit now does server-side, browser-free AI too, so the differentiator narrowed in July 2026: we ship the programmatic APIs **and** the finished Chat, Review, Translate, and Quick Actions UI in one product, while Tiptap gives you the runtime and tools and you build every screen. Their toolkit is a paid add-on with no REST endpoint documented.
+CKEditor AI runs entirely through code when you need it to. The front-end editor API drives Chat, Quick Actions, Review, Translate, and full-document processing from your own UI. The REST API and server-side editor API run AI operations with no browser and no editor instance — auto-generating metadata, bulk-translating a content library, or running compliance checks on publish. Tiptap's AI Toolkit now does server-side, browser-free AI too, so the differentiator narrowed in July 2026: we ship the programmatic APIs **and** the finished Chat, Review, Translate, and Quick Actions UI in one product, while Tiptap gives you the runtime and tools and you build every screen. Their toolkit is a paid add-on priced through sales. It documents a REST API (three v4 endpoints, checked November 30, 2026), though every request needs an `editorContext` that Tiptap's docs only show produced from a client-side editor.
 
 **8. AI suggestion transparency for governance** ⚠️ *narrowed September 2026*
 CKEditor AI tags every AI-generated edit inside Track Changes — a 'pill' badge or a dedicated AI author identity, with the original author preserved in the stored data. TinyMCE shipped the equivalent in 8.7: an AI badge on Suggested Edits and Revision History cards, with `metadata.source: 'ai'` stored whether or not the badge is displayed. **This is parity now, not a win.** What still differs is configurability — CKEditor lets you choose between badge mode and a named AI author identity with its own avatar, where Tiny offers a badge you can only show or hide.
@@ -186,7 +186,7 @@ Their own claim to beat: multi-model AI (GPT-5, Claude Sonnet 5, Haiku 4.5, Gemi
 
 **Still to re-validate:**
 - **TinyMCE BYO-LLM** — marketing says early access, docs say otherwise. Get a definitive answer before any sales call that leans on the GA distinction. Re-check with 8.10.
-- **Tiptap AI Toolkit** — streaming and Shorthand moved to beta by Sept 23; toolkit beta label removed but no GA. Tracked Changes last verified pre-1.0 on Sept 23. Re-check November 2026, or on PR #1012 merging.
+- **Tiptap AI Toolkit** — streaming and Shorthand moved to beta by Sept 23; toolkit beta label removed but no GA. Re-checked November 30, 2026: PR #1012 closed unmerged (Oct 28), npm 0.5.0, streaming label removed, Tracked Changes alpha labels removed (version not verifiable). Next re-check: on a GA post or a 1.0 package.
 - **Froala** — 5.4 landed a real chat panel and reviewable AI edits; 5.5 added image generation. Confirm whether chat history, file/URL context, or a review mode follow, and whether AI Assist is included in every licence (search excerpt only). Re-check November 2026.
 - **CKEditor AI MCP** — confirm with product whether cloud MCP has shipped; if yes, update the MCP row.
 - **ChatGPT Pages** — every cell above is unverified; needs a hands-on check.
@@ -2213,7 +2213,7 @@ Use this section to calibrate conversations. Don't lead with weaknesses, but don
 | **MCP only on On-Premises** | Cloud customers can't connect external tools, knowledge bases, or agents via MCP. | Be clear: MCP is on-prem today. For cloud customers wanting external tool access, this is a limitation. Roadmap item. |
 | **No native RAG** | Customers who want AI to search a knowledge base automatically — not just accept file uploads manually — need to build their own RAG and connect it. | Via On-Premises MCP, customers can connect their RAG implementation. Not plug-and-play. |
 | **Partial editor feature integration** | AI can produce incorrect markup for some CKEditor features. AI can't yet fully control the editor (e.g., trigger plugin actions). | The 2026 roadmap directly addresses this (schema awareness, deeper CKEditor 5 integration). Acknowledge it as a known limitation, not a surprise. |
-| **No autonomous AI agent** | Tiptap's AI Toolkit reached beta on July 15, 2026 — server-side agent tooling (`tiptapEdit`, `proofread`) that reads and edits documents and renders edits as tracked changes, running long workflows with no browser open. We don't have this. | MCP enables partial agentic workflows in On-Premises. Full agent capability is a roadmap area, not yet shipped. Counter on completeness: Tiptap ships no AI UI, no dedicated Review or Translations mode, no file/URL context, no chat history, and no AI RBAC — the buyer builds all of it. |
+| **No autonomous AI agent** | Tiptap's AI Toolkit (beta July 15, 2026; no status label and no GA as of November 30) — server-side agent tooling (`tiptapEdit`, `proofread`) that reads and edits documents and renders edits as tracked changes, running long workflows with no browser open. We don't have this. | MCP enables partial agentic workflows in On-Premises. Full agent capability is a roadmap area, not yet shipped. Counter on completeness: Tiptap ships no AI UI, no dedicated Review or Translations mode, no file/URL context, no chat history, and no AI RBAC — the buyer builds all of it. |
 | **BYOLLM only on On-Premises — not SaaS** | SaaS customers can't bring their own API keys or custom models. They use CKEditor's managed LLM service. | For customers on a cloud path who want custom models, this is a genuine constraint today. On-Premises solves it but changes the deployment model. |
 | **TinyMCE is at near-parity on AI** *(updated Sept 2026)* | TinyMCE ships AI Chat (history, file/URL context, web search, reasoning), AI Review (5 types + custom), configurable Quick Actions, and — since 8.7 on June 30, 2026 — **MCP, on-premises AI GA, AI edit attribution, and AI usage tracking**. Their on-premises docs also describe BYO-LLM across seven provider types. | Don't undersell TinyMCE, and don't repeat the retired claims (no MCP, no on-prem AI, no usage analytics). Our differentiation now: a dedicated full-document AI Translate mode (they have none), AI that works in multi-root and inline editors where their plugin is classic-mode only, a server-side editor API that runs the real editor headless against live documents, documented RAG and full-HTML preservation, OpenTelemetry/Langfuse export of AI usage, and deeper native integration with 300+ editor features. Above all: real-time collaboration, which they retired in 2023. |
 
@@ -2229,7 +2229,7 @@ For full competitive detail, see [AI-competitive-comparison.md](../features/cked
 - **MCP integration** — no competitor has this as of April 2026.
 - **AI usage analytics** — the Insights Panel gives integrators visibility into per-operation usage and credit consumption. Competitors have no confirmed equivalent.
 - **Complete product vs. assembly** — Tiptap is more flexible for developers who want to build their own AI UX. We ship a finished, configurable product that works with 300+ editor features out of the box.
-- **Programmatic & headless AI — and a complete UI** — front-end editor API, REST API, and server-side editor API for headless/backend automation, batch processing, and content pipelines. Tiptap's AI Toolkit also runs server-side with no browser (beta, July 2026) and documents no REST endpoint; our edge is shipping the programmatic APIs and the finished Chat, Review, Translate, and Quick Actions UI in one product.
+- **Programmatic & headless AI — and a complete UI** — front-end editor API, REST API, and server-side editor API for headless/backend automation, batch processing, and content pipelines. Tiptap's AI Toolkit also runs server-side with no browser and documents a REST API (checked November 30, 2026; no GA, 0.x package); our edge is shipping the programmatic APIs and the finished Chat, Review, Translate, and Quick Actions UI in one product.
 - **AI suggestion attribution** — tag AI-generated edits in Track Changes so reviewers can tell AI from human changes. No competitor documents this as an explicit AI-vs-human marker — a governance edge for regulated buyers.
 
 ### Where the conversation is nuanced
@@ -4491,7 +4491,7 @@ FILE: ./research/competitive-analysis.md
 
 # CKEditor Competitive Analysis
 
-**Last updated:** October 15, 2026 — **CKEditor 5 v49.0.0** (October 14) adds Shadow DOM support, a design-token theme, and Trusted Types support. Competitor status for all three comes from the v49 enablement grids, not a new sweep. See the new v49 section below the head-to-head comparison and `features/core-editor/v49-release-product-guide.md`. Froala's "full CSP compliance" claim is now flagged: their changelog says "partially." (Prior: October 8, 2026 — general competitor sweep plus four new tracked competitors: **Lexxy** (direct, section 10), **ChatGPT Space and Pages** (substitute, section 11), **Velt** (collaboration-layer, section 12), and **Claude for Google Workspace** (folded into section 9). Froala 5.5 (Sept 30) adds Headless Mode and AI image generation, and Froala 5.4 is now verified at source. Tiptap's AI is unchanged but it pushed into document workflow (Compare, Split View, Composable Docs alpha). Claude Docs now has version history. (Prior: September 23 — **Claude Docs added as a tracked substitute** (new section 9). Tiptap's AI Toolkit dropped its beta label; Quill's release history corrected (the "September 2019" claim was wrong); Eddyter's real-time collaboration moved from "not offered" to "announced, unverified"; TinyMCE re-verified through 8.9.1 with no strategic change. September 7 — TinyMCE 8.7 corrections, Froala 5.4.0, MCP gap closed, RichTextEditor added as a watch item.))
+**Last updated:** November 30, 2026 — **Tiptap only** re-checked: PDF export exists (Beta), comments round-trip through Word, Track Changes has a public self-serve price ($249/month annual), Compare is listed from $2,969/month annual, HIPAA is listed on Enterprise, the AI Toolkit REST API is documented, and PR #1012 was closed unmerged. Other competitors not re-checked. Detail in `research/competitors/ckeditor-vs-tiptap.md`. (Prior: October 15, 2026 — **CKEditor 5 v49.0.0** (October 14) adds Shadow DOM support, a design-token theme, and Trusted Types support. Competitor status for all three comes from the v49 enablement grids, not a new sweep. See the new v49 section below the head-to-head comparison and `features/core-editor/v49-release-product-guide.md`. Froala's "full CSP compliance" claim is now flagged: their changelog says "partially." (Prior: October 8, 2026 — general competitor sweep plus four new tracked competitors: **Lexxy** (direct, section 10), **ChatGPT Space and Pages** (substitute, section 11), **Velt** (collaboration-layer, section 12), and **Claude for Google Workspace** (folded into section 9). Froala 5.5 (Sept 30) adds Headless Mode and AI image generation, and Froala 5.4 is now verified at source. Tiptap's AI is unchanged but it pushed into document workflow (Compare, Split View, Composable Docs alpha). Claude Docs now has version history. (Prior: September 23 — **Claude Docs added as a tracked substitute** (new section 9). Tiptap's AI Toolkit dropped its beta label; Quill's release history corrected (the "September 2019" claim was wrong); Eddyter's real-time collaboration moved from "not offered" to "announced, unverified"; TinyMCE re-verified through 8.9.1 with no strategic change. September 7 — TinyMCE 8.7 corrections, Froala 5.4.0, MCP gap closed, RichTextEditor added as a watch item.)))
 **Scope:** Rich text editor market — TinyMCE, Tiptap, Quill, ProseMirror, Froala, Lexical, Eddyter, RichTextEditor, Lexxy. Collaboration layer — Velt. Adjacent substitutes — Claude Docs (incl. Claude for Google Workspace), ChatGPT Space and Pages.
 
 > ⚠️ **Retired claims — do not use.** "No editor has MCP," "TinyMCE has no on-premises AI," "TinyMCE has no AI usage analytics," and "no competitor marks AI-generated edits" were all true in April 2026 and are all false now. TinyMCE 8.7 (June 30, 2026) shipped every one of them. For AI-specific detail see `features/ckeditor ai/AI-competitive-comparison.md`.
@@ -4648,7 +4648,7 @@ Real-time collaboration is TinyMCE's most significant structural gap. It is not 
 
 ### 2. Tiptap
 
-**Vendor:** Tiptap GmbH (Germany)
+**Vendor:** Tiptap GmbH (Berlin, Germany) — about 20 people, one confirmed funding round ($2.6M seed led by Expa, October 2023), Y Combinator Summer 2023; self-reports "20,000+ organizations" with no method stated. Full profile in `research/competitors/ckeditor-vs-tiptap.md` (checked November 30, 2026)
 **Model:** Hybrid — open-source core (MIT), commercial platform for collaboration and AI features
 
 #### Target Audience
@@ -4665,7 +4665,7 @@ Developers building modern, custom editor experiences — particularly in SaaS p
 - AI: basic in-editor chat plus Quick Actions ("Basic AI"), and **AI Toolkit** — server-side, model-agnostic agent tooling that reached beta on July 15, 2026 and **dropped its beta label in the week of September 22, 2026**, with AI edits rendered as tracked changes. Still no dedicated AI Review or AI Translations mode, no file/URL context, no chat history, no shipped AI UI, and no MCP
 - Tracked Changes extension (`@tiptap-pro/extension-tracked-changes`, paid add-on) — accept/reject by selection, ID, range, or user; pre-1.0 and flagged unstable by Tiptap
 - Find and Replace in the MIT core (`@tiptap/extension-find-and-replace`) — headless: highlighting, wrapping navigation, replace all, regex; no UI
-- Import/Export: native DOCX import and export; bidirectional Markdown (no native PDF export from the editor)
+- Import/Export: native DOCX import and export; bidirectional Markdown; PDF export (Beta, Start plan, generated from DOCX in a cloud service) **[updated Nov 30]**
 - UI Components library — pre-built interface elements to accelerate editor UI development
 - Tiptap Pages — page-based layouts (Pagination available in alpha; no Footnotes or Document Outline)
 - JSX support, Floating Menu, Details, and Code Block Lowlight (native, where CKEditor uses General HTML Support / 3rd party)
@@ -4695,7 +4695,7 @@ Developer-first: high-quality documentation, active GitHub presence (open-source
 | Track changes | **Yes, but immature** — Tracked Changes extension (paid add-on): suggestion mode per user, accept/reject individually, in bulk, by range, or by user, grouping, nesting, comment-thread links. Pre-1.0 with an API Tiptap flags as unstable; no documented accept/reject preview; suggestions not preserved in DOCX or PDF export |
 | Revision history | **Yes** — named revisions, autosave, comparison, restore |
 
-Tiptap's real-time editing and comments are solid. Its track-changes story is no longer absent — the Tracked Changes extension covers the core accept/reject workflow — so compete on maturity (stable vs. pre-1.0), accept/reject preview, and **[corrected Oct 8]** what Word and PDF round-trips keep: Tiptap's suggestions now survive DOCX export and import (add-on; import beta), but comments do not, and there is no native PDF export. Collaboration features are platform-tier only, not on the free OSS core, which creates an upsell friction point CKEditor avoids.
+Tiptap's real-time editing and comments are solid. Its track-changes story is no longer absent — the Tracked Changes extension covers the core accept/reject workflow — so compete on accept/reject preview, on conversion fidelity, and on packaging. **[updated Nov 30]** Tiptap's suggestions and comments both round-trip through Word, it has PDF export (Beta, generated from DOCX in a cloud service), and it removed the Tracked Changes alpha labels on October 28, so "pre-1.0", "comments don't travel", and "no PDF export" are retired. Track Changes is a separate $249/month add-on (annual billing). Collaboration features are platform-tier only, not on the free OSS core, which creates an upsell friction point CKEditor avoids.
 
 #### AI Readiness
 | Feature | Status |
@@ -4713,11 +4713,11 @@ Tiptap's real-time editing and comments are solid. Its track-changes story is no
 | AI REST API | **No REST endpoint documented** — server-side SDK instead |
 | MCP integration | **No** |
 
-⚠️ **Corrected July 27, 2026 — read before any Tiptap-competitive call.** Tiptap's AI Toolkit reached beta on July 15, 2026. Tiptap describes it as beta and production-ready, with two pieces still in alpha: Tiptap Shorthand (a token-reduction format they claim cuts AI token cost up to 80%) and streaming of AI-generated changes. It runs server-side, integrates with their Document Server and Collaboration services, works with any text-capable model, ships `tiptapEdit` and `proofread` tools, and renders AI edits as tracked changes. It is a paid add-on, deployable in cloud, on-premises, or client-side. Tiptap also retired old product names: Server AI Toolkit → AI Toolkit, AI Generation → Basic AI, and "Content AI" and "AI Suggestions" are discontinued.
+⚠️ **Corrected July 27, 2026 — read before any Tiptap-competitive call.** Tiptap's AI Toolkit reached beta on July 15, 2026. Tiptap describes it as beta and production-ready, with two pieces still in alpha: Tiptap Shorthand (a token-reduction format they claim cuts AI token cost up to 80% — **[updated Nov 30]** the docs now say "up to 50%") and streaming of AI-generated changes. It runs server-side, integrates with their Document Server and Collaboration services, works with any text-capable model, ships `tiptapEdit` and `proofread` tools, and renders AI edits as tracked changes. It is a paid add-on, deployable in cloud, on-premises, or client-side. Tiptap also retired old product names: Server AI Toolkit → AI Toolkit, AI Generation → Basic AI, and "Content AI" and "AI Suggestions" are discontinued.
 
 **What holds and what to drop.** CKEditor still wins on the finished product: full Chat with file/URL context, reasoning, web search, model selection and history, dedicated AI Review and AI Translations modes, per-feature AI permissions, an AI REST API, MCP support, usage analytics, and AI-vs-human attribution in Track Changes. Tiptap has none of those. Stop saying "Tiptap's AI is very basic chat" or "Tiptap has no server-side or BYO-model AI" — a developer who read the July release notes will correct you. The durable argument is that Tiptap sells the parts and CKEditor ships the product.
 
-⚠️ **Updated October 8, 2026 — Tiptap moves into document workflow.** AI is unchanged: no GA announcement, PR #1012 still open, `@tiptap/ai-toolkit` still 0.4.0 on npm, no MCP. What moved is the contract-editing layer: **Tiptap Compare** became a paid add-on (Oct 6), **Split View** side-by-side diff shipped for Tracked Changes and Pages, and **Composable Docs** entered alpha via a pilot — Slots (templates with validated fields) and Content Protection (who can edit and read). That is aimed at our Merge Fields, Templates and Restricted Editing. Each piece is a separate, sales-priced add-on, several pre-GA, all headless. The Tracked Changes page no longer carries a status label; "pre-1.0" was last verified September 23. **Correction:** Tiptap has documented DOCX export and import of tracked changes since August 21 (add-on; import beta) — retire "suggestions don't survive export." Comments still don't travel to or from Word, and there's no PDF export. Detail in `research/competitors/ckeditor-vs-tiptap.md`.
+⚠️ **Updated October 8, 2026 — Tiptap moves into document workflow.** AI is unchanged: no GA announcement, PR #1012 still open, `@tiptap/ai-toolkit` still 0.4.0 on npm, no MCP. What moved is the contract-editing layer: **Tiptap Compare** became a paid add-on (Oct 6), **Split View** side-by-side diff shipped for Tracked Changes and Pages, and **Composable Docs** entered alpha via a pilot — Slots (templates with validated fields) and Content Protection (who can edit and read). That is aimed at our Merge Fields, Templates and Restricted Editing. Each piece is a separate, sales-priced add-on, several pre-GA, all headless. The Tracked Changes page no longer carries a status label; "pre-1.0" was last verified September 23. **Correction:** Tiptap has documented DOCX export and import of tracked changes since August 21 (add-on; import beta) — retire "suggestions don't survive export." Comments still don't travel to or from Word, and there's no PDF export. **[updated Nov 30]** **Both of those last claims are wrong:** comments round-trip through Word and PDF export exists (Beta). PR #1012 was closed unmerged on October 28, `@tiptap/ai-toolkit` is 0.5.0, Track Changes is self-serve at $249/month annual, and Compare is listed from $2,969/month annual. Detail in `research/competitors/ckeditor-vs-tiptap.md`.
 
 ⚠️ **Updated May 2026:** Hocuspocus 4 reached stable release on May 8, 2026. Hocuspocus is Tiptap's open-source collaboration backend (WebSocket server, conflict resolution, document persistence). Moving it from beta to stable is meaningful for Tiptap's real-time collaboration stack — which the page grants Tiptap. It does not change Tiptap's AI or track-changes gaps.
 
@@ -4730,7 +4730,7 @@ Tiptap's real-time editing and comments are solid. Its track-changes story is no
 
 #### Weaknesses vs. CKEditor
 - **No built-in UI** — teams build toolbars, dropdowns, and dialogs from scratch
-- **Immature track changes** — Tracked Changes is pre-1.0 with an API Tiptap flags as unstable, and has no documented accept/reject preview. **[corrected Oct 8]** Suggestions do survive DOCX export and import with the add-on (import beta); comments do not travel to or from Word, and there is no PDF export
+- **Track changes sold separately, with gaps** — **[updated Nov 30]** Tracked Changes is a paid add-on ($249/month annual) on top of a plan, and has no documented accept/reject preview. Tiptap removed its alpha labels on October 28, so do not call it pre-1.0 or unstable. Suggestions and comments round-trip through Word; every conversion component is still labelled Beta, and no doc says whether suggestions appear in Tiptap's PDF output
 - **AI without a product** — AI Toolkit gives developers tools, a server-side runtime, and BYO models, but no AI UI, no dedicated AI Review or Translations mode, no file/URL context, no chat history, no AI RBAC, and no MCP. Every screen is the buyer's build
 - **AI is a paid add-on** on top of the base subscription, priced by tool calls
 - **No native PDF export** from the editor; Word export headers/footers are limited
@@ -5304,7 +5304,7 @@ Velt ships **`@veltdev/ckeditor-crdt`** packages that add real-time co-editing t
 | --------- | ---------- | --------- | -------- | ------- | ------------- | -------- | --------- | --------- | ------- |
 | **Real-time collaboration** | ✅ Native | ❌ Third-party | ✅ Native (paid) | ❌ Third-party | ✅ Native (low-level) | ⚠️ Third-party | ❌ Third-party | ❓ Announced, unconfirmed | ❌ No |
 | **Async comments** | ✅ | ✅ | ✅ (paid) | ⚠️ Limited | ❌ | ⚠️ Limited | ❌ | ❓ Not confirmed | ❌ |
-| **Track changes** | ✅ | ✅ | ⚠️ Paid add-on, pre-1.0 (as of Sept) | ⚠️ Limited | ❌ | ✅ | ❌ | ❓ Not confirmed | ❌ |
+| **Track changes** | ✅ | ✅ | ⚠️ Paid add-on ($249/mo annual); alpha labels removed Oct 28 | ⚠️ Limited | ❌ | ✅ | ❌ | ❓ Not confirmed | ❌ |
 | **Revision history** | ✅ | ✅ | ✅ (paid) | ⚠️ Limited | ❌ | ❌ | ❌ | ❓ Not confirmed | ❌ |
 | **AI writing assistance** | ✅ Deep integration | ✅ Add-on | ⚠️ Basic chat + Quick Actions; AI Toolkit (beta label removed Sept 2026, still 0.x, no GA) for developers | ❌ | ❌ | ✅ AI Assist (5.5) — chat panel, reviewable edits, image generation | ❌ | ✅ Built-in (chat, autocomplete, tone) | ❌ |
 | **Dedicated AI Review mode** | ✅ 5 checks + custom | ✅ 5 types + custom | ❌ `proofread` tool only | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -5332,7 +5332,7 @@ Velt ships **`@veltdev/ckeditor-crdt`** packages that add real-time co-editing t
 |--------|-----------|-------|---------|
 | **CKEditor** | ✅ Native, production-ready | ✅ Full (comments, track changes, history) | **Strong** |
 | TinyMCE | ❌ Third-party only | ✅ Full | **Partial** |
-| Tiptap | ✅ Native (paid tier; Hocuspocus 4 stable May 2026) | ✅ Comments/revisions (paid tier); track changes exists but is **pre-1.0 and unstable**; survives DOCX with the add-on, but comments don't and there's no PDF | **Moderate (with cost)** |
+| Tiptap | ✅ Native (paid tier; Hocuspocus 4 stable May 2026) | ✅ Comments/revisions (paid tier); track changes is a separate paid add-on (alpha labels removed Oct 28, 2026); suggestions and comments round-trip through DOCX; PDF export is Beta | **Moderate (with cost)** |
 | Quill | ❌ Third-party | ⚠️ Limited, unmaintained | **Weak** |
 | ProseMirror | ✅ Native (low-level) | ❌ Not built in | **Partial** |
 | Froala | ⚠️ Third-party (Codox.io); native collab on roadmap | ⚠️ Limited | **Partial** |
@@ -5347,7 +5347,7 @@ Velt ships **`@veltdev/ckeditor-crdt`** packages that add real-time co-editing t
 |--------|----------|------------|------------|---------|
 | **CKEditor** | Chat, 5-check Review + custom, Quick Actions, dedicated 10-language Translate; context injection; multi-root/multi-editor; front-end + REST + server-side headless APIs; MCP | ✅ Any OpenAI-compatible endpoint on-prem | ✅ Full — RBAC, MCP, per-tier model routing, usage analytics with OTel/Langfuse export | **Strong** |
 | TinyMCE | Chat (history, file/URL context, web search, reasoning), Review (5 types + custom), Quick Actions (customizable), MCP, AI edit attribution. Classic-mode only; no dedicated Translate mode | ✅ **[corrected]** 7 provider types documented on-prem; marketing still says early access | ✅ JWT-based RBAC; custom prompts/actions; usage tracking and quotas; limited UI override | **Strong — near parity** |
-| Tiptap | Basic in-editor chat + Quick Actions, plus AI Toolkit (**beta label removed Sept 22, 2026; no GA announcement as of Oct 8; npm 0.4.0**): server-side agents, AI edits as tracked changes — but Tracked Changes itself is still pre-1.0. No AI Review or Translations mode, no file/URL context, no chat history, no MCP | ✅ Any text-capable model, any framework | ⚠️ Headless — total control, and you build the entire AI UI | **Toolkit, not a product** |
+| Tiptap | Basic in-editor chat + Quick Actions, plus AI Toolkit (**no status label, no GA announcement as of Nov 30, 2026; npm 0.5.0**): server-side agents with a documented REST API, AI edits as tracked changes through the separately sold Tracked Changes add-on. No AI Review or Translations mode, no file/URL context, no chat history, no MCP | ✅ Any text-capable model, any framework | ⚠️ Headless — total control, and you build the entire AI UI | **Toolkit, not a product** |
 | Quill | None | ❌ | ❌ | **None** |
 | ProseMirror | None | ❌ | ❌ | **None** |
 | Froala | **AI Assist 5.5 (Sept 30, 2026):** docked side-panel chat and AI Improve Writing as accept/reject edits (5.4, now verified), AI image generation (5.5), Quick Actions, tone, translation; LLM-agnostic. No Review or Translate mode, no context injection, no confirmed history | ✅ (customer-controlled backend) | ⚠️ Limited — custom tone presets, programmatic API, response interception; no RBAC or analytics | **Moderate — rising** |
@@ -5369,7 +5369,7 @@ Velt ships **`@veltdev/ckeditor-crdt`** packages that add real-time co-editing t
 ### CKEditor vs. Tiptap
 **Win condition:** Enterprise buyer who needs proven scale and compliance depth; buyer who wants a complete platform rather than assembling from parts; buyer evaluating total cost of ownership including platform subscription costs at document scale.
 **Risk:** Tiptap's headless flexibility and open-source core appeal strongly to React developers who want full UI control. Developer experience is excellent.
-**Key message:** Tiptap is excellent if you want to build. CKEditor is the choice if you want to ship. Tiptap has no native PDF export, a compliance gap (no WCAG 2.2 / Section 508 / spelling & grammar suite), pre-1.0 track changes that round-trip through Word only with a paid add-on (comments don't make the trip, and there's no PDF export), and an AI story aimed at developers — AI Toolkit gives you agent tools and a server-side runtime, then leaves the chat UI, review flow, prompt library, and model routing to your team, with no dedicated AI Review or Translations mode and no MCP. It ships no built-in editor UI either, so toolbars, dialogs, scalability, and support all fall to your team. CKEditor delivers the same customizability with the full AI and collaboration stack already finished, a complete UI, SOC 2 / SLA / Fortune 500 backing, and a 20-year track record out of the box.
+**Key message:** Tiptap is excellent if you want to build. CKEditor is the choice if you want to ship. **[updated Nov 30]** Tiptap has a compliance gap (no WCAG 2.2 / Section 508 / spelling & grammar suite), Beta-labelled Word and PDF conversion, track changes and compare sold as separate add-ons on top of a plan, and an AI story aimed at developers — AI Toolkit gives you agent tools and a server-side runtime, then leaves the chat UI, review flow, prompt library, and model routing to your team, with no dedicated AI Review or Translations mode and no MCP. It ships no built-in editor UI either, so toolbars and dialogs fall to your team. CKEditor delivers the same customizability with the full AI and collaboration stack already finished, a complete UI, SOC 2 / SLA / Fortune 500 backing, and a 20-year track record out of the box.
 **v49 adds:** Tiptap's HTML loading fails under Trusted Types (bug open since 2024), and its shadow DOM support is unofficial, with open Safari, iOS, and Firefox bugs. Design tokens also weaken the "headless to match our design system" argument: buyers can keep a finished, themed UI.
 
 **Updated July 27, 2026:** Tiptap shipped Find and Replace in the MIT core, took AI Toolkit to beta, and has a Tracked Changes extension in pre-1.0. Three claims are now retired: "no track changes," "no find and replace," and "AI is just basic chat." See `research/competitors/ckeditor-vs-tiptap.md` → Verified Tiptap Updates before any competitive call.
@@ -5519,6 +5519,14 @@ Not verified at source: **every OpenAI fact** — openai.com, help.openai.com an
 **New actions:** confirm CKEditor AI MCP cloud/experimental status with product (internal comment conflicts with public docs); hands-on check of ChatGPT Pages with a Business or Enterprise seat; Solutions test of Velt's CKEditor CRDT adapter on a complex document; decide whether to respond publicly to Velt's "no built-in review layer" claim; re-verify Tiptap Tracked Changes version; watch Rails 8.2 for Lexxy-as-default.
 
 **Next sweep due:** November 2026 — earlier if any of these land: TinyMCE 8.10, Tiptap AI Toolkit GA or Tracked Changes 1.0, Composable Docs leaving alpha, Eddyter shipping real-time collaboration, Rails 8.2 shipping Lexxy as default, Claude Docs AI edits becoming proposals or suggestion mode, a ChatGPT Pages API, or any embeddable surface from an AI lab.
+
+**Sweep log — November 30, 2026 (Tiptap only).** Verified at source: tiptap.dev live HTML pricing page, docs, enterprise, customers and legal pages; Wayback snapshots of the pricing page (June 2 and October 13, 2026); the `tiptap-docs` pull-request list; GitHub and npm APIs; Y Combinator profile; the CKEditor migration blog post. Full report: `reports/Tiptap competitive update November 2026.md`; notes in `research_notes/Tiptap competitive update November 2026/`.
+
+Not verified: private-registry package versions (Tracked Changes, Compare, client AI Toolkit); Trusted Types and Shadow DOM status; HIPAA scope; whether tracked changes appear in Tiptap's PDF output; community sentiment (site-filtered searches failed); Salesforce and Gong were not queried. Tiptap serves a stale Markdown copy of its pricing page (last modified June 8, 2026) to some automated fetchers, so confirm add-on prices in a browser.
+
+**Other competitors were not re-checked in this sweep**; their rows stand as of October 8 and October 15.
+
+**New actions:** ask the web team to update the public Tiptap comparison page (PDF export, Word comments, pagination, security-certification and support quotes, migration-guide link); ask the Rocketlane account team what Rocketlane uses Tiptap for; confirm Tiptap add-on prices in a browser.
 
 
 ================================================================
@@ -6507,10 +6515,10 @@ FILE: ./research/competitors/ckeditor-vs-tiptap.md
 
 # CKEditor vs. Tiptap
 
-**Last updated:** October 15, 2026 — **CKEditor v49.0.0 (Oct 14)** adds Trusted Types, official Shadow DOM support, and design tokens. Tiptap fails under Trusted Types and has only unofficial shadow DOM support. See the [October 15 section](#october-15-2026--ckeditor-v49-security-and-embedding-rows) at the end. Tiptap itself was not re-checked. (Prior: October 8, 2026 — AI capability unchanged; Tiptap's momentum moved to **document workflow**: Compare became a paid add-on, Split View shipped, and **Composable Docs** (Slots templates + Content Protection) entered alpha. See the [October 8 re-check](#october-8-2026-re-check--the-document-workflow-push). (Prior: September 23 — **the September 7 conclusion has expired.** Tiptap's AI Toolkit dropped its beta label in the week of Sep 22; Tiptap Shorthand moved alpha → beta; AI Toolkit streaming moved alpha → beta. Tracked Changes is **still pre-1.0**. Stop using the "beta since July, components still alpha" timeline argument. See the [September 23 re-check](#september-23-2026-re-check--ai-toolkit-leaves-beta) at the end of this file. (Prior: September 7 — nothing had moved; Search and Replace Aug 6; AI Toolkit / Tracked Changes moved to custom pricing.)))
+**Last updated:** November 30, 2026 — full Tiptap re-check. **Tiptap has PDF export** (Beta, Start plan), comments now round-trip through Word, **Track Changes has a public self-serve price**, Compare is on the pricing page, HIPAA is listed on Enterprise, the AI Toolkit has a documented REST API, and the docs PR we watched as the AI Toolkit GA trigger was closed unmerged. See the [November 30 re-check](#november-30-2026-re-check--the-absence-arguments-are-gone) at the end of this file. (Prior: October 15, 2026 — **CKEditor v49.0.0 (Oct 14)** adds Trusted Types, official Shadow DOM support, and design tokens. Tiptap fails under Trusted Types and has only unofficial shadow DOM support. See the [October 15 section](#october-15-2026--ckeditor-v49-security-and-embedding-rows) at the end. Tiptap itself was not re-checked. (Prior: October 8, 2026 — AI capability unchanged; Tiptap's momentum moved to **document workflow**: Compare became a paid add-on, Split View shipped, and **Composable Docs** (Slots templates + Content Protection) entered alpha. See the [October 8 re-check](#october-8-2026-re-check--the-document-workflow-push). (Prior: September 23 — **the September 7 conclusion has expired.** Tiptap's AI Toolkit dropped its beta label in the week of Sep 22; Tiptap Shorthand moved alpha → beta; AI Toolkit streaming moved alpha → beta. Tracked Changes is **still pre-1.0**. Stop using the "beta since July, components still alpha" timeline argument. See the [September 23 re-check](#september-23-2026-re-check--ai-toolkit-leaves-beta) at the end of this file. (Prior: September 7 — nothing had moved; Search and Replace Aug 6; AI Toolkit / Tracked Changes moved to custom pricing.))))
 **Base:** https://ckeditor.com/ckeditor-vs-tiptap/ — this battlecard was transcribed from the published page and still mirrors it everywhere except the rows listed in the addendum.
 
-> ⚠️ **The public page is out of date on Track Changes, Word track-changes export/import, and AI** (Find and Replace was fixed by October 8). The rows marked **[updated]** or **[corrected]** below reflect what Tiptap actually ships; the live page still shows the old values on those topics. Until the web team updates the page, a prospect reading it will see claims a rep should not repeat. Use this file, not the page, on those topics. Everything unmarked still matches the page.
+> ⚠️ **The public page is out of date on Track Changes, Word track-changes export/import, AI, PDF export, Word comments, pagination, and the security-certification and support claims** (Find and Replace was fixed by October 8; the last five topics were added November 30). The rows marked **[updated]** or **[corrected]** below reflect what Tiptap actually ships; the live page still shows the old values on those topics. Until the web team updates the page, a prospect reading it will see claims a rep should not repeat. Use this file, not the page, on those topics. Everything unmarked still matches the page, and unmarked rows were not individually re-checked against Tiptap on November 30.
 
 ---
 
@@ -6525,8 +6533,12 @@ Tiptap sits in the "open-source-and-extend" buying pattern — teams start with 
 > "Tiptap offers flexibility, but no built-in UI. You'll need to build everything from scratch: toolbars, dropdowns, dialogs…"
 
 > "Tiptap offers control, but long-term scalability and support fall entirely on your team."
+>
+> **[updated Nov 30]** Do not repeat as stated. Tiptap's enterprise page advertises support SLAs, a private Slack channel, LTS support, and uptime guarantees ([tiptap.dev/enterprise](https://tiptap.dev/enterprise)).
 
 > "Tiptap lacks formal certifications for security and accessibility."
+>
+> **[updated Nov 30]** Do not repeat the security half. Tiptap claims SOC 2 Type II for Tiptap Cloud (report on request) and HIPAA with a BAA; our own Compliance table marks SOC 2 ✓. The accessibility half (no WCAG 2.2 / Section 508) still holds.
 
 **CKEditor's frame:** Feature-rich, enterprise-ready, developer-loved — production-ready from day one. Tiptap gives you the building blocks; CKEditor gives you the finished, configurable product plus the collaboration and AI stack out of the box.
 
@@ -6534,9 +6546,32 @@ Tiptap sits in the "open-source-and-extend" buying pattern — teams start with 
 
 ## Tiptap Profile
 
-**Vendor:** Tiptap GmbH (Germany)
+**Vendor:** Tiptap GmbH, Kurfürstenstraße 56, 10785 Berlin, Germany ([legal notice](https://tiptap.dev/legal-notice))
+**Leadership:** Philip Isik and Sebastian Schrama, managing partners; six co-founders in total
+**Founded:** Y Combinator lists 2022, Summer 2023 batch ([YC profile](https://www.ycombinator.com/companies/tiptap)); the open-source project dates to 2018 and the GitHub org is still `ueberdosis`
+**Funding:** One confirmed round — $2.6M seed led by Expa, announced October 19, 2023 ([announcement](https://tiptap.dev/blog/tiptap-seriesseed)). No later round or acquisition found as of November 30, 2026
+**Team size:** About 20 (YC figure); zero open job postings on YC
+**Self-reported scale (no method stated):** "20,000+ organizations", "35k+ developers" ([tiptap.dev](https://tiptap.dev/)). No paying-customer count, revenue, or ARR published
+**Measured (November 30, 2026):** 39,172 GitHub stars; 35.8M weekly npm downloads of `@tiptap/core`. Weekly downloads were 3.4M a year earlier and 21.4M in late October 2026. npm counts CI, bot, and AI-coding-tool installs, so do not quote this as an adoption figure without that caveat
+**Logos shown:** Notion, LinkedIn, Anthropic, GitLab, KPMG, Spotify on the enterprise page. The customers page also lists **Rocketlane**, a testimonial customer on our public comparison page; what Rocketlane uses Tiptap for is unknown — check with the account team
+**Compliance claims (self-reported):** SOC 2 Type II for Tiptap Cloud, GDPR, HIPAA with a BAA for Tiptap Cloud; on-premises via Docker images on Enterprise
+**Licensing:** MIT core, most extensions, Hocuspocus, and UI components; paid packages under a Pro license (revised October 20, 2026 — what changed is unknown). Free plan removed June 6, 2025
 **Model:** Headless, open-source MIT core; commercial platform for collaboration, AI, and advanced features
 **Positioning:** The developer's headless editor — maximum frontend control, zero opinionated UI, build the experience yourself.
+
+---
+
+## Migration Resources
+
+**Official CKEditor guide (Tiptap → CKEditor 5):** [How to Migrate from Tiptap to CKEditor: A Complete Guide](https://ckeditor.com/blog/migration-from-tiptap-to-ckeditor/) — CKEditor blog, published October 16, 2025. Serve this link whenever a prospect or rep asks how to move from Tiptap.
+
+- Recommends a phased rollout: both editors behind a flag, new content in CKEditor, older content converted later.
+- Content moves through HTML: `getHTML()` into `setData()` client-side, or `generateHTML` from `@tiptap/html` plus the CKEditor Server-side Editor API for batch conversion.
+- States that Tiptap configuration and CKEditor are not 100% compatible; mentions need a custom conversion plugin.
+- Does not cover Yjs/Hocuspocus collaboration state, comments, tracked changes, or AI.
+- It is a blog post, not a docs guide, and the public comparison page does not link to it (checked November 30, 2026).
+
+**Tiptap's guide in the other direction (CKEditor 5 → Tiptap):** https://tiptap.dev/docs/guides/migrate-from-ckeditor5 — covers core formatting only; silent on collaboration, comments, track changes, export, pagination, and AI.
 
 ---
 
@@ -6560,12 +6595,12 @@ Transcribed section-by-section from the comparison page. ✓ = available, ✗ = 
 | AI Review (dedicated mode) | ✓ | **[updated]** No dedicated mode — a `proofread` tool ships in AI Toolkit for you to build around |
 | AI Translations (dedicated mode) | ✓ | ✗ |
 | AI Chat History | ✓ | ✗ |
-| AI Permissions | ✓ | ✗ — Access Control JWT gates AI Toolkit access, but no per-user/per-feature AI RBAC documented |
-| AI REST API | ✓ | **[updated]** Server-side AI Toolkit SDK (beta, paid add-on) — no REST endpoint documented |
-| Server-side AI with no editor instance or browser | ✓ | **[updated]** ✓ — AI Toolkit runs server-side (beta since July 15, 2026) |
-| AI edits surfaced as tracked changes | ✓ | **[updated]** ✓ — AI Toolkit writes edits as tracked changes (via a pre-1.0 extension) |
-| Agent tooling for document read/edit | ✓ via MCP (On-Prem) | **[updated]** ✓ — `tiptapEdit` / `proofread` tools, framework-agnostic (Vercel AI SDK, LangChain, OpenAI SDK, Anthropic SDK) |
-| MCP Support | ✓ | ✗ |
+| AI Permissions | ✓ | ✗ — Access Control JWT gates AI Toolkit access, but no per-user/per-feature AI RBAC documented. **[updated Nov 30]** An alpha content-protection policy (Nov 18) can make parts of a document read-only or hidden for the AI |
+| AI REST API | ✓ | **[updated Nov 30]** ✓ — REST reference published: three v4 endpoints (`fetch-tools`, `execute-tool`, `stream-tool`), v3 deprecated. Paid add-on via sales. Every request needs an `editorContext` that the docs only show produced from a client-side editor; streaming needs Tiptap Cloud Collaboration |
+| Server-side AI with no editor instance or browser | ✓ | **[updated Nov 30]** ✓ — AI Toolkit runs server-side. No status label, no GA announcement, npm package 0.5.0 (Nov 13, 2026) |
+| AI edits surfaced as tracked changes | ✓ | **[updated Nov 30]** ✓ — through the Tracked Changes add-on, sold separately. Without it, server-side AI edits apply directly |
+| Agent tooling for document read/edit | ✓ via MCP (On-Prem) | **[updated]** ✓ — `tiptapEdit` / `proofread` tools, framework-agnostic (Vercel AI SDK, LangChain, OpenAI SDK, Anthropic SDK, and Mastra **[added Nov 30]**) |
+| MCP Support | ✓ | ✗ — re-confirmed Nov 30: no official MCP server; a third party (Trainual) publishes one for Tiptap Collaboration |
 
 ### Collaboration
 
@@ -6586,7 +6621,7 @@ Transcribed section-by-section from the comparison page. ✓ = available, ✗ = 
 | Multiple mention types | ✓ | ✓ |
 | Multiple editors in single environment | ✓ | ✗ |
 | On-premises collaboration server | ✓ | ✓ |
-| Real-time track changes | ✓ | ✗ |
+| Real-time track changes | ✓ | **[updated Nov 30]** ✓ with the Tracked Changes add-on — "Works with Yjs-based real-time collaboration" |
 | Real-time revision history | ✓ | ✓ |
 | REST API | ✓ | ✓ |
 | Server-side content editing | ✓ | ✓ |
@@ -6602,13 +6637,13 @@ Transcribed section-by-section from the comparison page. ✓ = available, ✗ = 
 | Feature | CKEditor | Tiptap |
 |---------|----------|--------|
 | Accept/reject changes | ✓ | **[updated]** ✓ — Tracked Changes extension: accept/reject individually, in bulk, by range, or by user |
-| Add/remove/replace suggestions | ✓ | **[updated]** Partial — insert/delete suggestions with automatic grouping and nesting; formatting-change suggestions not documented |
+| Add/remove/replace suggestions | ✓ | **[updated]** Partial — insert/delete suggestions with automatic grouping and nesting. **[updated Nov 30]** Mark-level formatting changes are now documented as one of eight tracked change types |
 | Suggestion mode toggled per user | ✓ | **[updated]** ✓ |
 | Suggestions linked to comment threads | ✓ | **[updated]** ✓ |
-| Production-ready / stable API | ✓ | **[updated]** ✗ — under active development, pre-1.0, Tiptap states versions below 1.0.0 are expected to be unstable |
+| Production-ready / stable API | ✓ | **[updated Nov 30]** Unverifiable — Tiptap removed the alpha labels on Oct 28, 2026 and now sells it self-serve. The package sits in a private registry, so "pre-1.0" can no longer be confirmed. Stop saying "pre-1.0" or "unstable" |
 | Preview content with accepted/rejected suggestions | ✓ | ✗ — not documented |
 | Suggestions preserved in DOCX export | ✓ | **[corrected Oct 8]** ✓ with the Tracked Changes add-on — exported as Word revisions with author and timestamp; whole blocks since Sept 22. Formatting suggestions are not exported as revisions, and a task item's checkbox is not tracked |
-| Suggestions preserved in PDF export | ✓ | ✗ — no native PDF export |
+| Suggestions preserved in PDF export | ✓ | **[updated Nov 30]** Not documented — Tiptap has PDF export, but no doc states whether tracked changes appear in the PDF |
 
 ### Compliance
 
@@ -6642,9 +6677,11 @@ Transcribed section-by-section from the comparison page. ✓ = available, ✗ = 
 
 **PDF Export**
 
+> **[updated Nov 30]** Tiptap ships PDF export (reported shipped in its Q1 2026 recap, so the ✗ rows were wrong since at least March). The sub-rows below still show the public page's values and were **not individually re-checked**, except where marked. No Tiptap doc covers watermarks, encryption, digital signatures, or metadata for PDF. Argue fidelity, Beta status, and the DOCX-to-PDF cloud conversion, never absence.
+
 | Feature | CKEditor | Tiptap |
 |---------|----------|--------|
-| Native PDF export from editor | ✓ | ✗ |
+| Native PDF export from editor | ✓ | **[updated Nov 30]** ✓ Beta, Start plan — editor extension; the PDF is produced by generating a DOCX and converting it in Tiptap's cloud service |
 | 1:1 editor content reflection in exported document | ✓ | ✗ |
 | Advanced header and footer configuration | ✓ | ✗ |
 | Compression control | ✓ | ✗ |
@@ -6655,7 +6692,7 @@ Transcribed section-by-section from the comparison page. ✓ = available, ✗ = 
 | Math equations support | ✓ | ✗ |
 | Merge fields support | ✓ | ✗ |
 | Mirror margins | ✓ | ✗ |
-| REST API | ✓ | ✗ |
+| REST API | ✓ | **[updated Nov 30]** ✓ — `POST /v2/convert/export/pdf` |
 | Security and encryption | ✓ | ✗ |
 | Watermarks support | ✓ | ✗ |
 | Web fonts support | ✓ | ✗ |
@@ -6667,10 +6704,10 @@ Transcribed section-by-section from the comparison page. ✓ = available, ✗ = 
 | Native DOCX export | ✓ | ✓ |
 | REST API | ✓ | ✓ |
 | Various page sizes | ✓ | ✓ |
-| Headers and footers support | ✓ | Limited support |
+| Headers and footers support | ✓ | **[updated Nov 30]** ✓ — supported on export, and in the editor with Pages |
 | Custom base URL for handling relative paths | ✓ | ✗ |
-| Export preserves comments & track changes | ✓ | **[corrected Oct 8]** Partial — track changes ✓ (add-on); comments ✗ |
-| Footnotes support | ✓ | ✗ |
+| Export preserves comments & track changes | ✓ | **[updated Nov 30]** ✓ — track changes with the add-on; editor threads export as native Word comments |
+| Footnotes support | ✓ | ✗ — left unchanged Nov 30: Tiptap's own docs conflict on whether DOCX export writes footnotes |
 | Merge fields support | ✓ | ✗ |
 | Table of contents support | ✓ | ✗ |
 | Watermarks support | ✓ | ✗ |
@@ -6681,8 +6718,8 @@ Transcribed section-by-section from the comparison page. ✓ = available, ✗ = 
 |---------|----------|--------|
 | DOCX import with formatting | ✓ | ✓ |
 | Content styles from editor or from Word | ✓ | ✗ |
-| Import preserves headers and footers | ✓ | ✗ |
-| Import preserves comments | ✓ | ✗ |
+| Import preserves headers and footers | ✓ | **[updated Nov 30]** ✓ |
+| Import preserves comments | ✓ | **[updated Nov 30]** ✓ — Word comments import as threads (live threads need the Team plan) |
 | Import preserves track changes | ✓ | **[corrected Oct 8]** ✓ with the Tracked Changes add-on — Word insertions and deletions import as reviewable suggestions; **labelled beta** |
 | Merge fields support | ✓ | ✗ |
 
@@ -6804,9 +6841,9 @@ Transcribed section-by-section from the comparison page. ✓ = available, ✗ = 
 | Feature | CKEditor | Tiptap |
 |---------|----------|--------|
 | Document Outline | ✓ | ✗ |
-| Footnotes | ✓ | ✗ |
+| Footnotes | ✓ | **[updated Nov 30]** ✓ within Pages (Beta) — per-page footnote areas with automatic numbering, plus endnotes |
 | Page Break | ✓ | ✓ |
-| Pagination | ✓ | Available in Alpha |
+| Pagination | ✓ | **[updated Nov 30]** Beta — Pages, Team plan |
 
 ### Productivity
 
@@ -6840,12 +6877,12 @@ Transcribed section-by-section from the comparison page. ✓ = available, ✗ = 
 ## Where CKEditor Wins (per the page)
 
 - **AI depth as a finished product** — CKEditor ships full AI Chat (context, reasoning, web search, model selection, history), dedicated AI Review and AI Translations modes, AI permissions, an AI REST API, and MCP support. Tiptap's in-editor AI is still basic chat plus Quick Actions; its new AI Toolkit gives developers agent tooling and a server-side runtime, so the buyer supplies the models, the prompts, the orchestration, and the entire UI. Frame the gap as shipped versus buildable. Claiming Tiptap has no real AI will get you corrected.
-- **Track changes maturity** — CKEditor's suggestions workflow is stable and covers preview plus suggestion preservation in DOCX and PDF export. Tiptap now has a Tracked Changes extension with accept/reject by selection, ID, range, and user, but it is pre-1.0 with an API Tiptap itself flags as unstable, and has no documented accept/reject preview. **[corrected Oct 8]** Suggestions *do* survive DOCX export and import with the add-on; they do not survive to PDF (no native PDF export), comments do not travel to or from Word, and formatting suggestions are not exported as revisions. Compete on maturity, PDF, and comments in the round-trip.
+- **Track changes maturity** — CKEditor's suggestions workflow is stable and covers preview plus suggestion preservation in DOCX and PDF export. Tiptap now has a Tracked Changes extension with accept/reject by selection, ID, range, and user, and has no documented accept/reject preview. **[updated Nov 30]** Tiptap removed the alpha labels on October 28 and sells the add-on self-serve at $249/month on annual billing, so drop "pre-1.0" and "unstable". Suggestions and comments both round-trip through Word with the add-on; no Tiptap doc says whether suggestions appear in its PDF output. Compete on the stable, documented workflow, on preview, and on having track changes included in the collaboration package instead of sold as a separate add-on.
 - **Compliance** — CKEditor covers 80+ language spelling/grammar, custom dictionaries, style-guide rules, full WCAG 2.2, and Section 508. Tiptap does not.
-- **Content conversion** — CKEditor has native PDF export, full-featured Word export/import (headers/footers, comments, track changes, footnotes, TOC, merge fields, watermarks). Tiptap has native DOCX import/export, including tracked changes with the add-on, but no comments in the round-trip, no footnotes, TOC, merge fields or watermarks in export, and no native PDF export.
+- **Content conversion** — CKEditor has native PDF export, full-featured Word export/import (headers/footers, comments, track changes, footnotes, TOC, merge fields, watermarks). **[updated Nov 30]** Tiptap has DOCX import/export with tracked changes (add-on) and comments, plus PDF export (Start plan). Every Tiptap conversion component is still labelled Beta, its PDF is generated from a DOCX in Tiptap's cloud service, and its own feature matrix marks table of contents and task lists as not exported, right-to-left text as unsupported, and merge fields as imported static text. Compete on fidelity and maturity, never on absence.
 - **Out-of-the-box UI** — CKEditor ships toolbars, menus, dialogs, and multiple editor types. Tiptap is headless — you build the UI from scratch.
 - **Productivity suite** — Merge Fields, Templates, Enhanced Paste from Word/Excel, Case Change, Multi-root editor. Tiptap lacks these. On Find & Replace, Tiptap now matches the search engine (highlighting, cycling, replace all, regex) but ships no UI, so the difference is the dialog and dropdown your team would otherwise build.
-- **Enterprise** — 20+ year track record, enterprise SLAs, and support. With Tiptap, scalability and support fall on your team.
+- **Enterprise** — 20+ year track record, enterprise SLAs, and support. **[updated Nov 30]** Tiptap's Enterprise plan now advertises support SLAs, LTS, and on-premises Docker images, so do not say support falls on the buyer's team. Contrast the track record and company scale: Tiptap is about 20 people on one $2.6M seed round from 2023.
 - **Security and embedding (v49, October 2026)** — CKEditor runs under enforced Trusted Types and inside shadow roots, with collaboration and AI included. Tiptap's HTML loading fails under Trusted Types, and its shadow DOM support is unofficial.
 
 ## Where Tiptap Wins (per the page)
@@ -6871,7 +6908,7 @@ Transcribed section-by-section from the comparison page. ✓ = available, ✗ = 
 
 **Risk to manage:** Tiptap's headless flexibility and open-source core appeal to React developers who want full UI control. The counter is total cost of ownership — the UI, collaboration, AI, and support Tiptap leaves to your team are already shipped and supported in CKEditor.
 
-**New risk (July 2026):** Tiptap is closing the two gaps we leaned on hardest. AI Toolkit hit beta with document-aware agent tooling, server-side execution, and AI edits rendered as tracked changes; Tracked Changes and Find and Replace now exist as products. A rep who claims "Tiptap has no track changes" or "Tiptap has no AI beyond basic chat" can be corrected by a developer who read the release notes, and that costs credibility for the rest of the call. Move the argument to maturity (pre-1.0 vs. stable), completeness (no UI, no dedicated AI modes, no MCP, no export fidelity), and cost of assembly.
+**New risk (July 2026):** Tiptap is closing the two gaps we leaned on hardest. AI Toolkit hit beta with document-aware agent tooling, server-side execution, and AI edits rendered as tracked changes; Tracked Changes and Find and Replace now exist as products. A rep who claims "Tiptap has no track changes" or "Tiptap has no AI beyond basic chat" can be corrected by a developer who read the release notes, and that costs credibility for the rest of the call. Move the argument to maturity, completeness (no UI, no dedicated AI modes, no MCP), and cost of assembly. **[updated Nov 30]** "Pre-1.0" and "no export fidelity" are retired — see the November 30 re-check.
 
 **Key message:** Tiptap is excellent if you want to build. CKEditor is the choice if you want to ship — with the full AI and collaboration stack, a complete UI, and a 20-year enterprise track record out of the box.
 
@@ -7126,6 +7163,81 @@ Full detail: `features/core-editor/v49-release-product-guide.md`.
 ---
 
 *Transcribed from https://ckeditor.com/ckeditor-vs-tiptap/ in July 2026, with rows corrected against verified Tiptap releases on July 27, 2026, re-verified September 7, 2026, and re-checked September 23 and October 8, 2026. For the broader analytical landscape across all editors, see `research/competitive-analysis.md`. For AI-only detail, see `features/ckeditor ai/AI-competitive-comparison.md`.*
+
+---
+
+## November 30, 2026 re-check — the absence arguments are gone
+
+Checked November 30, 2026 against tiptap.dev (live HTML pricing page, docs, enterprise and customers pages), Wayback snapshots, the `tiptap-docs` pull-request list, GitHub, and npm. Full report with every source: [`reports/Tiptap competitive update November 2026.md`](../../reports/Tiptap%20competitive%20update%20November%202026.md).
+
+### What changed since October 8
+
+| Item | October 8 | November 30 |
+|---|---|---|
+| Track Changes price | Custom, talk to sales | **$299/month monthly, $249/month annual, self-serve "Add to plan"** |
+| Compare price | Not on the pricing page | **From $3,299/month monthly, $2,969/month annual**, via sales |
+| AI Toolkit price | Custom | Still unpublished, via sales |
+| HIPAA | "(HIPAA – coming soon)" on Oct 13 | Listed on Enterprise; BAA offered for Tiptap Cloud |
+| PR #1012 (declares AI Toolkit stable) | Open | **Closed without merging, Oct 28** |
+| `@tiptap/ai-toolkit` on npm | 0.4.0 | 0.5.0 (Nov 13) — still 0.x |
+| AI Toolkit streaming | Beta | No label (alpha designation removed Oct 29) |
+| Tracked Changes labels | Pre-1.0, alpha labels | Alpha labels removed Oct 28; version not verifiable |
+| Core package | v3.31.4 | v3.35.1 (Nov 27) |
+| Alpha pilots | Composable Docs | Composable Docs (now with Variables), Whiteboard, Diagrams, Smart Citations — all via sales, no prices |
+
+Plan prices are unchanged: Start $49, Team $149, Business $999 per month on annual billing, Enterprise custom. No free plan.
+
+### What this file had wrong before today
+
+- **PDF export exists.** Start plan, Beta, extension plus REST API, generated from DOCX in a cloud service. Tiptap reported it shipped in Q1 2026.
+- **Comments round-trip through Word**, and headers and footers are supported on import and export.
+- **Pages is Beta**, with footnotes and endnotes.
+- **The AI Toolkit REST API is documented.**
+- **Shorthand's token-saving claim is "up to 50%"**, not 80% as the July section records.
+- **SOC 2 appears on every plan card**, not Enterprise only as the October 8 pricing note says.
+- **Tracked Changes was already "Talk to sales" on June 2**, so the September 7 note that it "moved behind sales" in September was wrong.
+
+### What to stop saying
+
+- "Tiptap has no PDF export."
+- "Comments don't make the trip to Word."
+- "Tracked Changes is pre-1.0 / unstable."
+- "Tiptap documents no REST endpoint for AI."
+- "Their two most competitively relevant features require a sales conversation." Only AI Toolkit does.
+- "Tiptap lacks security certifications" and "support falls entirely on your team."
+- "Watch PR #1012." It is closed.
+
+### What still holds
+
+- No official MCP server.
+- No shipped AI UI, no dedicated Review or Translations mode, no chat history, no file or URL context (consistent with the evidence; not exhaustively re-checked).
+- AI Toolkit has no status label, no GA announcement, a 0.x package, and a stable declaration Tiptap drafted and then dropped.
+- No per-user or per-feature AI permissions.
+- Every Conversion component is labelled Beta.
+- The integrator builds the review UI.
+- No WCAG 2.2, Section 508, or spelling and grammar suite.
+
+### The argument, updated
+
+A buyer who wants tracked changes, compare, paginated documents, Word and PDF conversion, and AI editing from Tiptap buys a plan plus three add-ons. The floor is about **$3,367/month on annual billing** (Team $149 + Track Changes $249 + Compare $2,969) before the AI Toolkit quote and before any pilot product; that sum is our arithmetic from Tiptap's list prices. The buyer also accepts Beta conversion and a 0.x AI package, and builds the review UI. Each point cites Tiptap's own docs and holds only while the labels stay.
+
+### Not verified — keep out of sales material
+
+- **Track Changes and Compare prices:** Tiptap serves a stale Markdown copy of its pricing page (last modified June 8, 2026) to some automated fetchers. The prices above come from the live HTML and Wayback snapshots. Open the page in a browser before quoting them.
+- Tracked Changes, Compare, and client AI Toolkit package versions (private registry).
+- Whether tracked changes or comments appear in Tiptap's PDF output.
+- Whether DOCX export writes Word footnotes (Tiptap's docs conflict).
+- Whether the AI Toolkit launch promotion closed on August 15; the product page still describes a free launch licence.
+- Trusted Types and Shadow DOM status; the October 15 rows still rest on the v49 enablement deck.
+- HIPAA scope, AI Toolkit price, Enterprise and on-premises prices.
+
+### Action items
+
+1. **Brief reps.** The "stop saying" list above replaces the September and October lists.
+2. **Ask the web team to update the public page** on PDF export, Word comments, pagination, the security-certification quote, and the support quote, and to link the migration guide.
+3. **Confirm the add-on prices in a browser**, then use the $3,367/month floor.
+4. **Ask the Rocketlane account team** what Rocketlane uses Tiptap for before the public page is next refreshed.
+5. **Change how we monitor Tiptap.** It has published no blog post since August 6 while shipping weekly through docs. Watch the `tiptap-docs` pull-request list and Wayback snapshots of the pricing page.
 
 
 ================================================================
