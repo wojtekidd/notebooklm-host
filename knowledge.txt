@@ -1,8 +1,8 @@
 ================================================================
 CKEditor AI KNOWLEDGE BASE
-Last updated: 2026-11-30 10:09 UTC
-Commit: e7c9b5ca90d4d50f7562c5b7836baeded5a50ce7
-Files included: 33
+Last updated: 2026-12-02 10:26 UTC
+Commit: ddcaadbc0082a7a20d80b80bffe79483c5430b3a
+Files included: 34
 ================================================================
 
 
@@ -48,9 +48,9 @@ Use this table in sales and product conversations when a prospect asks how CKEdi
 | **Model selection per user** | ✅ Users choose model; integrators define available options | ✅ User model switching configurable; availability controlled per subscription tier via JWT | ❌ | ⚠️ Custom metadata (user ID, model settings) passed per request | ❌ | ❌ | ❌ |
 | **AI Profiles (tone, style, vocabulary presets)** | ❌ Not yet available | ❌ | ❌ | ⚠️ Basic tone options only | ❌ | ❌ | ❌ |
 | **Web search in AI Chat** | ✅ Yes | ✅ Yes — real-time web search + reasoning mode in Chat | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **MCP integration** | ✅ On-Premises, Custom plan (March 2026) — register an MCP server URL and CKEditor runs the connection server-side: per-tenant session isolation, on-demand connection pooling and cleanup, server-enforced tool allowlists, client-side control of how tool results render, and per-message metadata (tenant, department, session) passed to tools | ⚠️ **[corrected]** ✅ Self-hosted only, since 8.7 (June 30, 2026) — connects Jira, Slack, internal systems via `tinymceai_tool_data_callback` | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **MCP integration** | ✅ Cloud (SaaS) and On-Premises, Custom plan (on-premises since March 2026; cloud confirmed December 1, 2026) — register an MCP server URL and CKEditor runs the connection server-side: per-tenant session isolation, on-demand connection pooling and cleanup, server-enforced tool allowlists, client-side control of how tool results render, and per-message metadata (tenant, department, session) passed to tools | ⚠️ **[corrected]** ✅ Self-hosted only, since 8.7 (June 30, 2026) — connects Jira, Slack, internal systems via `tinymceai_tool_data_callback` | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **AI response interception / content control** | ✅ Nothing lands without confirmation — every Chat, Quick Action, Review, and Translate result is previewable and can be applied, turned into a tracked suggestion, retried for an alternative, or rejected; bulk accept/reject in Review; full control via custom endpoints and permissions | ✅ Accept/reject individual suggestions with diff view and preview; bulk apply/skip | ✅ AI edits land as tracked changes with red/green diff; `acceptToolCall()` / `rejectToolCall()` for pending changes; underlying Tracked Changes extension is pre-1.0 | ✅ **[updated 5.4]** Intercept, validate, filter, or reject AI responses before insertion; AI Improve Writing now surfaces edits as accept/reject changes rather than overwriting | ❌ | ❌ | ❌ |
-| **RAG support** | ✅ Documented — connect your own RAG pipeline through MCP on-premises, so responses are grounded in your knowledge base rather than model training data | ⚠️ Not documented as a named capability | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **RAG support** | ✅ Documented — connect your own RAG pipeline through MCP (Cloud or on-premises), so responses are grounded in your knowledge base rather than model training data | ⚠️ Not documented as a named capability | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **Rich text format preservation** | ✅ AI works with full HTML — preserves all editor formatting | ⚠️ Not explicitly confirmed at full HTML level | ⚠️ Operates on Tiptap's native document model, not raw HTML; AI Toolkit adds "Tiptap Shorthand" (beta), a compressed format they claim cuts AI token costs up to 50% | ⚠️ Not confirmed — extent of HTML preservation unclear | ❌ | ❌ | ❌ |
 | **AI Permissions / RBAC** | ✅ Per-user, per-tier, per-feature access control | ✅ JWT-based hierarchical permissions — per-user, per-model, per-provider, per-feature | ⚠️ Access Control JWT gates AI Toolkit access; no per-user/per-feature AI RBAC documented | ⚠️ User consent flag required (aiSupplementalTermsAccepted); deeper RBAC not confirmed | ❌ | ❌ | ❌ |
 | **On-premises AI deployment** | ✅ GA (March 2026) — the whole service as Docker images: Chat, Quick Actions, Review, Translate, Document Processing, MCP. Zero data egress once configured; conversations and documents encrypted at rest; frontend code unchanged whichever models run behind it | ⚠️ **[corrected]** ✅ GA since 8.7 (June 30, 2026) — `tinymceai` ships in the `tinymce-premium` NPM package and as a standalone addon `.zip` | ✅ AI Toolkit deployable on-premises (paid plans) or embedded client-side; free promo licenses were cloud + capped and the giveaway closed Aug 15, 2026 | ✅ On-premises license available; self-hosted models keep data on your servers | ✅ (but no AI features) | ✅ (but no AI features) | ✅ (but no AI features) |
@@ -180,7 +180,7 @@ Their own claim to beat: multi-model AI (GPT-5, Claude Sonnet 5, Haiku 4.5, Gemi
 
 *Review this document quarterly.*
 
-**Verified October 8, 2026:** Froala 5.5.0 and 5.4.0 release posts and changelog read directly (froala.com reachable again) — 5.4's docked chat panel and accept/reject AI Improve Writing confirmed; 5.5 adds AI image generation and Headless Mode. Tiptap AI Toolkit docs, npm (0.4.0) and tiptap-docs PR #1012 (still open). TinyMCE through 8.9.3 — no AI changes. CKEditor AI MCP docs — still on-premises only, APIs subject to change in minor releases; an internal comment says MCP is now available in cloud and no longer experimental — **unconfirmed, do not claim**.
+**Verified October 8, 2026:** Froala 5.5.0 and 5.4.0 release posts and changelog read directly (froala.com reachable again) — 5.4's docked chat panel and accept/reject AI Improve Writing confirmed; 5.5 adds AI image generation and Headless Mode. Tiptap AI Toolkit docs, npm (0.4.0) and tiptap-docs PR #1012 (still open). TinyMCE through 8.9.3 — no AI changes. CKEditor AI MCP docs — still on-premises only, APIs subject to change in minor releases; an internal comment says MCP is now available in cloud and no longer experimental — **unconfirmed, do not claim**. **[Resolved December 1, 2026: product marketing confirmed MCP is available in Cloud, and the public MCP docs now say it "works in both Cloud (SaaS) and on-premises deployments".]**
 
 **Verified September 7, 2026:** TinyMCE changelog through 8.9.0 (Aug 31) — no AI changes since 8.7/8.8, so the August battlecard reading still holds; on-premises LLM provider docs re-read and now list seven provider types. Tiptap release notes through Aug 6 (Search and Replace) — AI Toolkit still beta, Tiptap Shorthand still alpha, AI Toolkit and Tracked Changes moved to custom pricing via sales. Froala 5.4.0 confirmed (Aug 19).
 
@@ -188,7 +188,7 @@ Their own claim to beat: multi-model AI (GPT-5, Claude Sonnet 5, Haiku 4.5, Gemi
 - **TinyMCE BYO-LLM** — marketing says early access, docs say otherwise. Get a definitive answer before any sales call that leans on the GA distinction. Re-check with 8.10.
 - **Tiptap AI Toolkit** — streaming and Shorthand moved to beta by Sept 23; toolkit beta label removed but no GA. Re-checked November 30, 2026: PR #1012 closed unmerged (Oct 28), npm 0.5.0, streaming label removed, Tracked Changes alpha labels removed (version not verifiable). Next re-check: on a GA post or a 1.0 package.
 - **Froala** — 5.4 landed a real chat panel and reviewable AI edits; 5.5 added image generation. Confirm whether chat history, file/URL context, or a review mode follow, and whether AI Assist is included in every licence (search excerpt only). Re-check November 2026.
-- **CKEditor AI MCP** — confirm with product whether cloud MCP has shipped; if yes, update the MCP row.
+- **CKEditor AI MCP** — done December 1, 2026: cloud MCP confirmed and the MCP row updated. Re-verify whether TinyMCE's MCP is still self-hosted only before calling cloud MCP a differentiator.
 - **ChatGPT Pages** — every cell above is unverified; needs a hands-on check.
 - **RichTextEditor** — new entrant, claims unverified. Confirm whether their AI Review is a real mode or a prompt preset.
 
@@ -452,7 +452,7 @@ Which LLM providers are available and which models can we use in CKEditor AI?
 We start with models from 3 major providers: OpenAI, Anthropic and Gemini. Exact model list is not defined yet but our goal is always to at least provide a frontier + cost-efficient model from each provider. LLM market evolves rapidly so we have a built-in mechanism that allows us to introduce new models on the fly, as long as it's good enough to support CKEditor AI's features properly. We do not limit ourselves to only these providers and we might introduce support for others in the future.
 
 Do we support RAG?
-Yes through MCP as a part of On-Premises distribution. 
+Yes through MCP, available in Cloud (SaaS) and On-Premises. 
 What is RAG (Retrieval-Augumented Generation)? 
 By using RAG, before answering, the AI Model can search through large amounts of stored information (docs, knowledge base, etc.) and then respond based on it, instead of relying on its training data or specific context attached  manually by the user. 
 The simplest example would be a case where user knows that the information they need is somewhere in their Notion, but doesn’t know where exactly. With RAG, AI could perform the search across the whole Notion and find required information on its own.
@@ -481,12 +481,12 @@ How can I monitor activity of my users and their usage?
 Customers can use Insights Panel within out Customer Portal to investigate details of each operation in their app, including credits consumption of CKEditor AI.
 
 Does CKEditor AI support MCP servers?
-Yes with our On-Premises distribution.Feedback needed: “What kind of tool would you like to connect to CKEditor AI through MCP and how you’d expect it to work?”
+Yes, in Cloud (SaaS) and On-Premises. Feedback needed: “What kind of tool would you like to connect to CKEditor AI through MCP and how you’d expect it to work?”
 Learning resource: MCP - short intro for non-tech people
 “MCP is just a protocol to define various tools and resources for the AI agent to do some specific tasks. It’s a streamlined framework that anyone can use to create a server and give access to the AI. It can increase the potential of doing real tasks with AI instead of just having conversation.”
 
 Does CKEditor AI support AI agents?
-You can make CKEditor AI Chat aware of your AI Agents via MCP integration in On-Premises deployment
+You can make CKEditor AI Chat aware of your AI Agents via MCP integration, in Cloud (SaaS) and On-Premises deployments
 
 Feedback needed: “What you’d expect such agent to do?/ What problem you’d like to solve by it?”
 
@@ -1727,7 +1727,7 @@ CKEditor integrates into modern tech stacks. Its plug-in based architecture lets
 * **Multiple provider options:** Choose which models to make available for your users from multiple LLM providers and models. Select from OpenAI, Google, or Anthropic.   
 * **Domain-specific customization:** Extend CKEditor AI to match your industry’s terminology, compliance needs, or customer use cases.  
 * **Prebuilt frontend components:** Ship prebuilt, configurable UI components such as dropdowns, modals, and reviewing interfaces.   
-* **Support for the MCP protocol:** Get full Model Context Protocol (MCP) support on-premises. You can add custom tools such as searching databases, integrating third-party services, or even integrating your own custom AI models.   
+* **Support for the MCP protocol:** Get full Model Context Protocol (MCP) support, in Cloud (SaaS) and on-premises deployments. You can add custom tools such as searching databases, integrating third-party services, or even integrating your own custom AI models.   
 * **Server-side extensibility:** Add custom server endpoints and prompt templates for your own workflows or to integrate additional services. 
 
 The result is a developer experience that reduces integration risk, limits long-term maintenance overhead, and accelerates time to value.
@@ -1965,7 +1965,7 @@ If you only have room for three qualifying questions before booking a call:
 2. **"Do you have requirements around where your data is processed — on your own infrastructure or a specific cloud region?"** — Surfaces on-prem immediately.
 3. **"What editor are you using today?"** — Identifies competitive situation and integration complexity.
 
-> A "yes" to question 2 from any company in healthcare, finance, legal, or government is your strongest signal. On-premises leads are your highest-value segment — MCP support, BYOLLM, and full data sovereignty are only available there.
+> A "yes" to question 2 from any company in healthcare, finance, legal, or government is your strongest signal. On-premises leads are your highest-value segment — BYOLLM and full data sovereignty are only available there. MCP support works in both Cloud (SaaS) and on-premises.
 >
 > ⚠️ **Updated September 2026:** drop "and no competitor has shipped it yet." TinyMCE shipped MCP and on-premises AI GA in 8.7 (June 30, 2026), and their on-premises docs describe seven LLM provider types including any OpenAI-compatible endpoint. On-premises is still our highest-value segment, but it is no longer uncontested. Lead with what surrounds the deployment: per-tenant MCP session isolation, server-enforced tool allowlists, per-tier model routing, and OpenTelemetry/Langfuse export of AI usage into the customer's own stack.
 
@@ -2049,7 +2049,7 @@ Questions are organized into three tiers. Run them in order. You don't need all 
 
 *Use this tier when the customer is in healthcare, finance, legal, government, insurance, or defense — or when any data sovereignty signal appeared in Tier 1 or Tier 2. These customers are your highest-value on-premises segment.*
 
-> **Why on-premises matters here:** MCP support, BYOLLM, and custom AI model connections are only available in the On-Premises distribution. Cloud customers get a strong managed AI product, but the full infrastructure-layer story — plugging CKEditor into the customer's existing AI ecosystem — lives on-prem. If a regulated customer is committed to their own models or data perimeter, SaaS is the wrong conversation.
+> **Why on-premises matters here:** BYOLLM and custom AI model connections are only available in the On-Premises distribution. MCP support works in both Cloud (SaaS) and on-premises, so cloud customers can connect their tools and data too. The full infrastructure-layer story — the customer's own models inside their own perimeter — lives on-prem. If a regulated customer is committed to their own models or data perimeter, SaaS is the wrong conversation.
 
 **Data and security requirements**
 - What does your data classification policy say about content going to a third-party API — even a trusted, SOC 2 certified one?
@@ -2195,9 +2195,9 @@ Use this after discovery to identify which capabilities to prioritize in your de
 - Programmatic & headless AI API — a front-end editor API (drive Chat, Quick Actions, Review, Translate, and full-document processing from your own UI), a REST API (`ai.cke-cs.com`), and a server-side editor API that runs AI operations with no browser and no editor instance
 - Backend automation — auto-generate titles or metadata, bulk-translate a content library, run compliance checks on publish, batch-process documents from CMS events or scheduled jobs
 - Apply results as Track Changes suggestions — automated operations can still write into a human review workflow rather than committing directly
-- MCP support — connect to agents and orchestration layers (On-Premises)
+- MCP support — connect to agents and orchestration layers (Cloud and On-Premises)
 
-**Be honest:** The programmatic and server-side editor API is now shipped and documented, so headless and backend AI operations are supported today. What we still don't have is a fully autonomous AI agent that plans and executes multi-step edits on its own — MCP (On-Premises) enables partial agentic workflows, but autonomous agent capability is still a roadmap area. Set expectations accordingly.
+**Be honest:** The programmatic and server-side editor API is now shipped and documented, so headless and backend AI operations are supported today. What we still don't have is a fully autonomous AI agent that plans and executes multi-step edits on its own — MCP (Cloud and On-Premises) enables partial agentic workflows, but autonomous agent capability is still a roadmap area. Set expectations accordingly.
 
 ---
 
@@ -2210,10 +2210,10 @@ Use this section to calibrate conversations. Don't lead with weaknesses, but don
 | Gap | Why it matters | How to handle it |
 |---|---|---|
 | **No AI Profiles (tone, style presets)** | Customers who want brand voice baked in need to use custom prompts instead. TinyMCE doesn't have this either, but it's a real gap. | Position custom Quick Actions and custom Review checks as the current alternative. AI Profiles are on the 2026 roadmap. |
-| **MCP only on On-Premises** | Cloud customers can't connect external tools, knowledge bases, or agents via MCP. | Be clear: MCP is on-prem today. For cloud customers wanting external tool access, this is a limitation. Roadmap item. |
-| **No native RAG** | Customers who want AI to search a knowledge base automatically — not just accept file uploads manually — need to build their own RAG and connect it. | Via On-Premises MCP, customers can connect their RAG implementation. Not plug-and-play. |
+| **MCP is Custom plan only** *(updated Dec 2026: MCP now works in Cloud and On-Premises)* | Customers on self-service plans can't connect external tools, knowledge bases, or agents via MCP. | Be clear: MCP is available in both Cloud (SaaS) and On-Premises, on the Custom plan. The deployment model is no longer a limit. |
+| **No native RAG** | Customers who want AI to search a knowledge base automatically — not just accept file uploads manually — need to build their own RAG and connect it. | Via MCP (Cloud or On-Premises), customers can connect their RAG implementation. Not plug-and-play. |
 | **Partial editor feature integration** | AI can produce incorrect markup for some CKEditor features. AI can't yet fully control the editor (e.g., trigger plugin actions). | The 2026 roadmap directly addresses this (schema awareness, deeper CKEditor 5 integration). Acknowledge it as a known limitation, not a surprise. |
-| **No autonomous AI agent** | Tiptap's AI Toolkit (beta July 15, 2026; no status label and no GA as of November 30) — server-side agent tooling (`tiptapEdit`, `proofread`) that reads and edits documents and renders edits as tracked changes, running long workflows with no browser open. We don't have this. | MCP enables partial agentic workflows in On-Premises. Full agent capability is a roadmap area, not yet shipped. Counter on completeness: Tiptap ships no AI UI, no dedicated Review or Translations mode, no file/URL context, no chat history, and no AI RBAC — the buyer builds all of it. |
+| **No autonomous AI agent** | Tiptap's AI Toolkit (beta July 15, 2026; no status label and no GA as of November 30) — server-side agent tooling (`tiptapEdit`, `proofread`) that reads and edits documents and renders edits as tracked changes, running long workflows with no browser open. We don't have this. | MCP enables partial agentic workflows in Cloud and On-Premises. Full agent capability is a roadmap area, not yet shipped. Counter on completeness: Tiptap ships no AI UI, no dedicated Review or Translations mode, no file/URL context, no chat history, and no AI RBAC — the buyer builds all of it. |
 | **BYOLLM only on On-Premises — not SaaS** | SaaS customers can't bring their own API keys or custom models. They use CKEditor's managed LLM service. | For customers on a cloud path who want custom models, this is a genuine constraint today. On-Premises solves it but changes the deployment model. |
 | **TinyMCE is at near-parity on AI** *(updated Sept 2026)* | TinyMCE ships AI Chat (history, file/URL context, web search, reasoning), AI Review (5 types + custom), configurable Quick Actions, and — since 8.7 on June 30, 2026 — **MCP, on-premises AI GA, AI edit attribution, and AI usage tracking**. Their on-premises docs also describe BYO-LLM across seven provider types. | Don't undersell TinyMCE, and don't repeat the retired claims (no MCP, no on-prem AI, no usage analytics). Our differentiation now: a dedicated full-document AI Translate mode (they have none), AI that works in multi-root and inline editors where their plugin is classic-mode only, a server-side editor API that runs the real editor headless against live documents, documented RAG and full-HTML preservation, OpenTelemetry/Langfuse export of AI usage, and deeper native integration with 300+ editor features. Above all: real-time collaboration, which they retired in 2023. |
 
@@ -3872,7 +3872,7 @@ FILE: ./research/2026-09-28-ckeditor-ai-docs-rewrite-messaging-gap.md
 
 | # | Topic | Our materials | Docs |
 |---|---|---|---|
-| 1 | MCP on SaaS | "On-premises only / SaaS support in progress", "Roadmap item", "Custom plan only" | Works "on SaaS and on-premises". "No deployment step is needed." |
+| 1 | MCP on SaaS | "On-premises only / SaaS support in progress", "Roadmap item", "Custom plan only" | Works "on SaaS and on-premises". "No deployment step is needed." **Fixed across the repo on December 1, 2026** (the deployment claim; MCP stays on the Custom plan in `features/feature-tiers.md`) |
 | 2 | EU data | "Inside your perimeter" framing | "An EU environment keeps your stored data in the EU, but model processing stays in the US." |
 | 3 | HIPAA | "HIPAA compliant" (CLAUDE.md), "out of the box", "Custom (HIPAA architecture)" | "Meets the requirements to support customers subject to HIPAA" (since May 2026) |
 | 4 | Training | Answer bank: don't assert no-training for cloud without checking | "We do not use customer data to train AI models." |
@@ -5310,7 +5310,7 @@ Velt ships **`@veltdev/ckeditor-crdt`** packages that add real-time co-editing t
 | **Dedicated AI Review mode** | ✅ 5 checks + custom | ✅ 5 types + custom | ❌ `proofread` tool only | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **Dedicated AI Translate mode** | ✅ 10 languages + configurable | ❌ Quick Action only | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **Custom LLM support** | ✅ Any OpenAI-compatible endpoint (on-prem) | ✅ 7 provider types (on-prem) **[corrected]** | ✅ Any text-capable model via AI Toolkit (no end-user picker) | ❌ | ❌ | ✅ | ❌ | ✅ (BYOK tier) | ❌ |
-| **MCP integration** | ✅ On-prem | ✅ Self-hosted only, since 8.7 **[corrected]** | ❌ | ❌ | ❌ | ❌ | ❌ | ⚠️ Claimed (Oct 2026), unverified | ❌ |
+| **MCP integration** | ✅ Cloud (SaaS) and on-prem | ✅ Self-hosted only, since 8.7 **[corrected]** | ❌ | ❌ | ❌ | ❌ | ❌ | ⚠️ Claimed (Oct 2026), unverified | ❌ |
 | **AI usage analytics** | ✅ Insights Panel + REST + OTel/Langfuse export | ⚠️ Usage tracking and quotas; no export path **[corrected]** | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **SOC 2 Type 2** | ✅ | ✅ | ✅ | ❌ | ❌ | ⚠️ Not confirmed | ❌ | ❌ Not certified | ❌ |
 | **HIPAA compliant** | ✅ | ❓ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -5420,7 +5420,9 @@ Velt ships **`@veltdev/ckeditor-crdt`** packages that add real-time co-editing t
 
 CKEditor shipped MCP first, on-premises, in March 2026. TinyMCE shipped it in 8.7 on June 30, 2026, self-hosted only, connecting services such as Jira and Slack through `tinymceai_tool_data_callback`. Roughly a one-quarter first-mover window, now closed. Tiptap, Froala, Quill, ProseMirror, Lexical and Lexxy still have none. Eddyter claims MCP as of October 2026 (unverified). Velt, the collaboration layer, ships MCP servers for its REST API and review agents.
 
-⚠️ **Open question on our own MCP status (October 8).** An internal comment on the Claude Docs AI-capabilities doc (October 7) says CKEditor AI MCP "is not marked as experimental and is available in the cloud." Our [public MCP docs](https://ckeditor.com/docs/ckeditor5/latest/features/ai/ckeditor-ai-mcp.html) still say MCP is "available only in on-premises deployments" and the APIs "may change in minor releases." **Keep saying on-premises only until product confirms and the docs change.** If cloud MCP has shipped, it is a significant new differentiator and every MCP line in this file and the AI comparison needs updating.
+✅ **Resolved December 1, 2026:** CKEditor AI MCP is available in Cloud (SaaS) and on-premises. Product marketing confirmed it, and the public MCP docs now say registration through the Admin REST API "works in both Cloud (SaaS) and on-premises deployments" with no deployment step. The MCP rows in this file and the AI comparison are updated. Before calling cloud MCP a differentiator, re-verify that TinyMCE's MCP is still self-hosted only (last checked through 8.9.3). The October 8 note below is kept for history.
+
+⚠️ **Open question on our own MCP status (October 8) — superseded.** An internal comment on the Claude Docs AI-capabilities doc (October 7) says CKEditor AI MCP "is not marked as experimental and is available in the cloud." Our [public MCP docs](https://ckeditor.com/docs/ckeditor5/latest/features/ai/ckeditor-ai-mcp.html) still say MCP is "available only in on-premises deployments" and the APIs "may change in minor releases." **Keep saying on-premises only until product confirms and the docs change.** If cloud MCP has shipped, it is a significant new differentiator and every MCP line in this file and the AI comparison needs updating.
 
 **What the first-mover window bought us:** the March-to-June period established CKEditor as the editor that talks to enterprise systems, and that association is worth defending in content even though the feature is no longer unique.
 
@@ -5789,7 +5791,6 @@ Against the CKEditor 5 feature set, Claude Docs scored roughly **26 full, 24 par
 - That Claude Docs reviews poorly. It found every planted error.
 - That AI edits cannot be undone. They can, through version history — only Cmd+Z doesn't reach them.
 - That it always asks clarifying questions before drafting. In our test it didn't.
-- That CKEditor AI MCP is production-ready or available in cloud — see the open question in `research/competitive-analysis.md`.
 - Dates for @AI in comments on our side.
 
 ---
@@ -6216,7 +6217,7 @@ Developer surveys and industry reports (they publish an annual "State of Rich Te
 | **Revision history** | ✅ | ✅ Paid add-on, $79/mo **[corrected]** |
 | **AI writing assistance** | ✅ Add-on | ✅ Add-on |
 | **Custom LLM support** | ✅ GA on-premises | ⚠️ Early access **[corrected]** |
-| **MCP integration** | ✅ On-premises | ✅ Self-hosted only, since 8.7 **[corrected]** |
+| **MCP integration** | ✅ Cloud (SaaS) and on-premises | ✅ Self-hosted only, since 8.7 **[corrected]** |
 | **SOC 2 Type 2** | ✅ | ✅ |
 | **Enterprise SLAs** | ✅ | ✅ |
 | **Import from Word** | ✅ | ✅ Add-on |
@@ -6263,7 +6264,7 @@ That history is the argument. Tiny shipped RTC, learned what it costs to run, an
 | Custom prompts / commands | ✅ Custom Quick Actions via `extraCommands` — id, label, prompt, delivery type; `removeCommands` for built-ins; `AIActions#executeAction()`. Custom Reviews supported. | ✅ Custom Quick Actions via config; Custom Reviews via API (8.7) |
 | RBAC for AI features | ✅ Per-user, per-tier, per-feature | ✅ JWT-based — per-user, per-model, per-provider, per-feature |
 | Web search in AI | ✅ | ✅ |
-| MCP integration | ✅ On-premises | ✅ Self-hosted only, since 8.7 — connects Jira, Slack, internal systems **[corrected]** |
+| MCP integration | ✅ Cloud (SaaS) and on-premises | ✅ Self-hosted only, since 8.7 — connects Jira, Slack, internal systems **[corrected]** |
 | On-premises AI deployment | ✅ GA (March 2026) | ✅ GA (July 2026, 8.7) **[corrected]** |
 | RAG support | ✅ Documented on-premises | ⚠️ Not documented as a named capability |
 | Rich text HTML preservation | ✅ Full HTML — preserves all editor formatting | ⚠️ Not explicitly documented at HTML level |
@@ -6334,7 +6335,7 @@ Every claim below was checked against TinyMCE's live documentation, pricing page
 
 Self-hosted TinyMCE AI connects to MCP services such as Jira and Slack, so in-editor AI can pull from systems the application already runs on. The `tinymceai_tool_data_callback` option handles `mcp-tool-result` and `mcp-tool-notification` events during streaming responses. TinyMCE 8.8.0 hardened it further by ignoring non-string callback returns.
 
-**Limit worth noting:** MCP is available for self-hosted deployments only, not Tiny Cloud. CKEditor's MCP support is likewise on-premises. This row is now parity, not a win.
+**Limit worth noting:** MCP is available for self-hosted deployments only, not Tiny Cloud. CKEditor's MCP support works in both Cloud (SaaS) and on-premises (confirmed December 1, 2026). Re-verify TinyMCE's self-hosted-only limit before using the cloud difference in a deal.
 
 ### 2. Self-hosted AI reached GA — TinyMCE 8.7 **[was: ⚠️ early access, mid-2026 roadmap]**
 
@@ -6599,7 +6600,7 @@ Transcribed section-by-section from the comparison page. ✓ = available, ✗ = 
 | AI REST API | ✓ | **[updated Nov 30]** ✓ — REST reference published: three v4 endpoints (`fetch-tools`, `execute-tool`, `stream-tool`), v3 deprecated. Paid add-on via sales. Every request needs an `editorContext` that the docs only show produced from a client-side editor; streaming needs Tiptap Cloud Collaboration |
 | Server-side AI with no editor instance or browser | ✓ | **[updated Nov 30]** ✓ — AI Toolkit runs server-side. No status label, no GA announcement, npm package 0.5.0 (Nov 13, 2026) |
 | AI edits surfaced as tracked changes | ✓ | **[updated Nov 30]** ✓ — through the Tracked Changes add-on, sold separately. Without it, server-side AI edits apply directly |
-| Agent tooling for document read/edit | ✓ via MCP (On-Prem) | **[updated]** ✓ — `tiptapEdit` / `proofread` tools, framework-agnostic (Vercel AI SDK, LangChain, OpenAI SDK, Anthropic SDK, and Mastra **[added Nov 30]**) |
+| Agent tooling for document read/edit | ✓ via MCP (Cloud and On-Prem) | **[updated]** ✓ — `tiptapEdit` / `proofread` tools, framework-agnostic (Vercel AI SDK, LangChain, OpenAI SDK, Anthropic SDK, and Mastra **[added Nov 30]**) |
 | MCP Support | ✓ | ✗ — re-confirmed Nov 30: no official MCP server; a third party (Trainual) publishes one for Tiptap Collaboration |
 
 ### Collaboration
@@ -7383,6 +7384,198 @@ No list prices published. Note the inconsistency: the CKEditor landing page says
 | [Velt blog — CKEditor approval and audit trail](https://velt.dev/blog/ckeditor-approval-audit-trail), Aug 12, 2026 | Oct 8, 2026 |
 | [YC company profile](https://www.ycombinator.com/companies/velt) | Oct 8, 2026 |
 | Funding: [CB Insights](https://www.cbinsights.com/company/velt/financials), [Seedtable](https://seedtable.com/companies/velt/funding-rounds/seed-2023-03) — third-party, unverified | Oct 8, 2026 |
+
+
+================================================================
+FILE: ./research/competitors/formula-builder-comparison.md
+================================================================
+
+# Formula Builder vs MathType and competing math features
+
+**Status:** internal, for product, PMM, and sales. Not for publication: it names competitors and draws on unreleased docs.
+**Date:** 2026-11-30
+**Purpose:** feature baseline before we work on messaging and pricing for the new formula plugin.
+
+## What we compared
+
+| Solution | What it is | Who builds it |
+|---|---|---|
+| **Formula Builder** | Our new math and chemistry plugin, `@ckeditor/ckeditor5-formula-builder`. In beta (v0.1.1 at the time of the docs PR). | CKSource, first-party |
+| **MathType** | The math plugin we offer today, `@wiris/mathtype-ckeditor5`. Being replaced. | Wiris, third-party partner |
+| **TinyMCE Math** | TinyMCE's own math plugin. | Tiny, first-party |
+| **Tiptap Mathematics** | Tiptap's math extension, `@tiptap/extension-mathematics`. | Tiptap, first-party, open source |
+
+**Why no Froala column:** we found no first-party math feature in Froala. It points customers to the same Wiris MathType integration [F1], so the MathType column covers it. TinyMCE also supports MathType as a third-party option alongside its own plugin [W1].
+
+**How to read the table:** every cell comes from public docs or our own unreleased docs. "Not documented" means we looked and the source says nothing. It does not mean the feature is missing.
+
+## Feature comparison
+
+### Input methods
+
+| | Formula Builder | MathType (current) | TinyMCE Math | Tiptap Mathematics |
+|---|---|---|---|---|
+| Visual builder (no LaTeX needed) | Yes. Palette of fractions, roots, matrices, and symbols [C1] | Yes. Toolbar with 500+ symbols, matrices, multiline equations [M1] | Not documented. The dialog is a textarea plus preview [T1] | No. You build your own editing UI on an `onClick` hook [P1] |
+| LaTeX typing | Yes. LaTeX tab with live preview [C1] | Partial. Only `$$...$$` is recognized, then converted to MathML [M5] | Yes, typed or pasted [T3] | Yes. LaTeX is the only input [P1] |
+| Type LaTeX straight into text | Yes, `$$...$$` becomes an inline formula [C1] | Yes, `$$...$$` [M5] | Not documented | Yes, `$$...$$` inline and `$$$...$$$` block [P3][P4] |
+| Paste MathML | Yes, Presentation and Content MathML [C2] | Yes, "supported LaTeX and MathML code" [M4] | Yes [T3] | Not documented |
+| Paste equations from Word | Yes. Word equations become editable formulas [C1] | Not documented | Not documented | Not documented |
+| Handwriting | **Coming soon** [C1] | Yes. Default input on mobile [M2] | Not documented | Not documented |
+| Formula from an image or screenshot | **Coming soon** [C1] | Not documented | Not documented | Not documented |
+| Chemistry | LaTeX only, with the `\ce` command. Visual chemistry palette is **coming soon** [C1] | Yes. ChemType visual toolbar: reactions, states of matter, arrows [M6] | Not documented | Not documented |
+
+### Formula types and styling
+
+| | Formula Builder | MathType (current) | TinyMCE Math | Tiptap Mathematics |
+|---|---|---|---|---|
+| Inline and block formulas | Both. One click converts between them [C1] | Inline only, per our package notes [C2] | Both [T1] | Both, as separate nodes [P1] |
+| Follows surrounding text style | Yes. Takes the text's font size, color, and background [C1] | Custom fonts and colors [C4] | Not documented | Not documented |
+| Formula size control | Yes. Configurable size menu for block formulas [C1] | Not documented | Not documented | Not documented |
+| Equation numbering | Not documented | Yes, per our feature digest [C4] | Not documented | Not documented |
+
+### Output, rendering, and infrastructure
+
+| | Formula Builder | MathType (current) | TinyMCE Math | Tiptap Mathematics |
+|---|---|---|---|---|
+| Saved format | MathML, with the LaTeX source kept in an annotation [C1] | MathML, or rendered images, depending on configuration [M3][M7] | Custom `<tiny-math-inline>` and `<tiny-math-block>` tags [T1] | `<span>` / `<div>` with the LaTeX in a `data-latex` attribute [P3][P4] |
+| What the published page needs | Nothing documented beyond browser MathML support. Formulas in content use the browser's math font [C2] | The Wiris script (`WIRISplugins.js`) on every page that displays formulas [M8][M9] | Not documented | KaTeX and its stylesheet [P1] |
+| Server-side or cloud service | None documented. Conversion runs inside the package [C2] | Required. Wiris-hosted by default, or self-hosted on Java, PHP, .NET, or Ruby [M3][M9] | Not documented | None documented. Renders in the browser [P3] |
+| Formula data sent to the vendor | None documented | Yes with hosted services: equations, handwriting strokes, IP, usage statistics [M10] | Not documented | None documented |
+| Sanitizer setup | Allow MathML elements and a short attribute list [C1] | Varies by host editor [W2] | Extra MathML needs allowlist options [T1] | Not documented |
+
+### Fit with the rest of the editor
+
+| | Formula Builder | MathType (current) | TinyMCE Math | Tiptap Mathematics |
+|---|---|---|---|---|
+| Track changes | Yes, with nothing to configure. Inserts and edits become suggestions [C1] | Yes, since v8.15.0 (Jan 2026), with follow-up fixes and one open fix [M11] | Not documented | Not documented |
+| Comments | Not documented in the guide | Not documented | Not documented | Not documented |
+| Real-time collaboration | Not documented in the guide | Not documented for CKEditor 5 | Not documented | Docs advise caution with the migration helper in collaborative setups [P1] |
+| Export to PDF | Yes. Keeps formulas as they look in the editor [C1] | Not documented | Not documented | Not documented |
+| Export to Word / Import from Word | **Coming soon** [C1] | Not documented | Not documented | Not documented |
+| Copy to Word as editable equations | Yes. Also "Copy as" LaTeX, MathML, or MS Word [C1] | Not documented | Not documented | Not documented |
+| AI writes and edits formulas | Yes. CKEditor AI knows the editor supports formulas, with no setup [C1] | Not documented | Not documented | Not documented |
+| Theming | Inherits CKEditor design tokens, including dark mode [C2] | Not documented | Not documented | You style it yourself |
+
+### Accessibility and languages
+
+| | Formula Builder | MathType (current) | TinyMCE Math | Tiptap Mathematics |
+|---|---|---|---|---|
+| Screen readers | Docs say formulas work with screen readers. Output is native MathML. No VPAT or tested-reader list yet [C1][C4] | Formula images carry auto-generated alt text in 13 languages. A VPAT exists (we could not open it) [M12] | Not documented | Not documented |
+| UI languages | Labels are translated. Language count not documented [C1] | 32, with right-to-left support [M13] | Not documented | Not applicable (no built-in UI) |
+
+### Customization
+
+| | Formula Builder | MathType (current) | TinyMCE Math | Tiptap Mathematics |
+|---|---|---|---|---|
+| Configuration options | Default tab, size list, default size, font location [C1] | Many, passed through `mathTypeParameters` [M3] | Not documented | KaTeX options, click handler [P1] |
+| Custom toolbar or symbols | Not documented | Yes. Custom toolbar definition and custom buttons [M14] | Not documented | Fully custom, because you build the UI |
+| API | Commands to insert formulas and switch inline/block [C1] | Not documented | Not documented | Insert, update, delete commands [P1] |
+
+### Packaging and price
+
+| | Formula Builder | MathType (current) | TinyMCE Math | Tiptap Mathematics |
+|---|---|---|---|---|
+| Maturity | Beta. Production use allowed; config and API may change before 1.0 [C1] | Mature, v8.15.5 [M11] | Not documented | Not documented |
+| Install | Separate package on its own release schedule. Needs CKEditor 5 v49.0.1+ [C1] | Separate Wiris package. Needs CKEditor 5 v46+ [M11] | Part of the TinyMCE premium plugin set [T1] | Separate package, plus `katex` [P1] |
+| Licensing | Premium. Package notes say it needs a license "on top of your CKEditor 5 commercial license" [C2]. **Tier and price not set** | Custom plan add-on on our side [M3]. Wiris prices HTML-editor use per user, quote only [M15] | Paid add-on listed at $79/month or $787/year. Unclear whether plans bundle it [T2] | MIT, free [P2] |
+
+## Moving existing MathType content
+
+Because MathType is being replaced, this is the part sales will be asked about.
+
+- **Existing content loads without a conversion step.** Remove MathType, add Formula Builder, and stored formulas open as editable formulas. This covers plain MathML, MathML with MathType's LaTeX annotation, and MathType's formula images, including those from CKEditor 4 [C1][C2].
+- **The next save rewrites each formula** in Formula Builder's format: MathML plus a LaTeX annotation [C1].
+- **LaTeX source is re-derived when the original has none.** It renders the same formula, but it is not what the author would have typed [C2].
+- **MathML that does not convert still loads.** It keeps its original MathML until someone edits the formula [C2].
+- **Published pages can drop the Wiris script** once content is re-saved, since the new output is plain MathML [C2][M8]. We inferred this from the two sets of docs; nobody has tested it for this document.
+
+## What customers gain and lose in the switch
+
+**Gains**
+
+- No Wiris server-side service to run or depend on, and no formula data sent to a third party [C2][M9][M10].
+- One vendor, one license key, one support contact.
+- Formulas work with Track changes, Export to PDF, and CKEditor AI from day one [C1].
+- Word round trip by copy and paste: equations stay editable in both directions [C1].
+- Block formulas, formula sizes, and styling that follows the surrounding text [C1].
+- The builder picks up the customer's CKEditor theme, including dark mode [C2].
+
+**Losses at beta**
+
+- **Handwriting input.** MathType has it and opens it by default on mobile. Ours is "coming soon" [C1][M2].
+- **Visual chemistry.** ChemType has a toolbar. Ours needs LaTeX `\ce` for now [C1][M6].
+- **Equation numbering.** Our feature digest lists it for MathType. The Formula Builder guide does not mention it [C4].
+- **Toolbar customization.** MathType supports custom toolbars and buttons. Ours documents none [M14].
+- **Published accessibility evidence.** Wiris has a VPAT and a list of alt-text languages. We have a claim and no document [M12].
+- **Stability guarantees.** The beta label means API and config can change before 1.0 [C1].
+
+## How we stand against the two competing editors
+
+- **TinyMCE Math** documents LaTeX and MathML input in a dialog, with inline and block output. It documents no visual builder, chemistry, handwriting, Word round trip, or track changes support [T1][T3]. It saves formulas in custom tags, where we save standard MathML.
+- **Tiptap Mathematics** is free and LaTeX-only. It ships no editing UI, so each team builds its own. Published pages must load KaTeX [P1].
+- **Visual building, Word copy and paste, and AI formula writing appear only in our docs** among these three first-party options.
+
+## Open questions for product
+
+1. **Timeline for the gaps.** When do handwriting, visual chemistry, formulas from images, and Word import/export ship? These decide how hard we can push replacement.
+2. **MathType end date.** The docs PR keeps the MathType guide and renames it "(by Wiris)". How long do both stay available, and what do we tell current MathType customers?
+3. **Comments and real-time collaboration.** The guide covers Track changes only. Do formulas work with both?
+4. **Accessibility evidence.** Which screen readers have we tested? Will we publish a VPAT?
+5. **Browser support.** Output relies on the browser's own MathML rendering. Which browsers and versions do we support?
+6. **Equation numbering and palette customization.** Planned, or out of scope?
+7. **Packaging.** The package notes describe a separate license on top of a commercial plan. Is that an add-on at Essential+, or Custom only as MathType is today?
+
+## Gaps in this research
+
+- We could not open the Wiris VPAT for HTML editors. Its details here come from search snippets.
+- Our docs say MathType displays PNG images [M3]. Wiris docs say SVG is the default [M7]. We did not resolve which applies to the CKEditor 5 integration.
+- TinyMCE's page does not make clear whether paid plans include the Math add-on or sell it on top.
+- Nobody tested any product hands-on for this document. Everything comes from documentation.
+
+## Sources
+
+**CKEditor (internal, unreleased)**
+
+- [C1] Formula Builder guide, docs PR: https://github.com/ckeditor/ckeditor5-commercial/pull/12866 (`docs/features/formula-builder.md`)
+- [C2] `ckeditor/ckeditor5-formula-builder` README and v0.1.1 release notes
+- [C4] Feature digest entries for Formula Builder and MathType, same PR
+
+**MathType / Wiris**
+
+- [M1] https://www.wiris.com/en/mathtype/
+- [M2] https://ckeditor.com/docs/ckeditor5/latest/features/math-equations.html (input modes)
+- [M3] Same page (plan, package, storage, server-side services)
+- [M4] https://docs.wiris.com/mathtype-for-html-configuration/features-list-of-mathtype-integrations
+- [M5] https://docs.wiris.com/en_US/latex-support
+- [M6] https://docs.wiris.com/using-mathtype-web/chemistry
+- [M7] https://docs.wiris.com/html-editors-reference/supported-rendering-formats
+- [M8] https://docs.wiris.com/html-editors-reference/full-mathml-mode
+- [M9] https://github.com/wiris/html-integrations/blob/master/packages/ckeditor5/README.md
+- [M10] https://www.wiris.com/en/mathtype-privacy-policy/
+- [M11] https://github.com/wiris/html-integrations/blob/master/CHANGES.md and https://registry.npmjs.org/@wiris/mathtype-ckeditor5
+- [M12] https://docs.wiris.com/en_US/accessibility
+- [M13] https://docs.wiris.com/html-editors-reference/mathtype-web-interface-languages
+- [M14] https://docs.wiris.com/en_US/custom-toolbar
+- [M15] https://www.wiris.com/en/pricing/
+- [W1] https://docs.wiris.com/en/mathtype/integrations/html/tinymce
+- [W2] https://docs.wiris.com/mathtype-for-tinymce/integrate-mathtype-with-tinymce
+
+**TinyMCE**
+
+- [T1] https://www.tiny.cloud/docs/tinymce/latest/math/
+- [T2] https://www.tiny.cloud/pricing/
+- [T3] https://www.tiny.cloud/tinymce/features/math-equations/
+
+**Tiptap**
+
+- [P1] https://tiptap.dev/docs/editor/extensions/nodes/mathematics
+- [P2] https://github.com/ueberdosis/tiptap/tree/main/packages/extension-mathematics
+- [P3] `InlineMath.ts` in the same package
+- [P4] `BlockMath.ts` in the same package
+
+**Froala**
+
+- [F1] https://froala.com/blog/editor/tutorials/simple-integration-guide-adding-math-equations-and-chemistry-formulas-to-froala-editor/
 
 
 ================================================================
